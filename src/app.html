@@ -4,8 +4,7 @@
 	  <meta charset="utf-8" />
 	  <meta name="viewport" content="width=device-width, initial-scale=1" />
 	  <meta name="text-scale" content="scale" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff6f3" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181818" />
+    <meta name="theme-color" content="#fff6f3" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml" />
 	  <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,18 +12,16 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap" rel="stylesheet" />
     <script>
       (function () {
+        const COLORS = { light: "#fff6f3", dark: "#181818" };
         try {
-          const savedTheme = localStorage.getItem("theme");
+          const saved = localStorage.getItem("theme");
           const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+            saved === "light" || saved === "dark"
+              ? saved
+              : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
           document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "light");
-        }
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", COLORS[theme]);
+        } catch (e) {}
       })();
       (function () {
         try {
