@@ -2,7 +2,7 @@ import { compile } from 'mdsvex'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ fetch }) => {
-  const res = await fetch('/jobs.json')
+  const res = await fetch('https://ajarai.my.id/jobs.json')
   const jobs: App.Job[] = await res.json()
   const aboutCodes: Record<string, string> = {}
   for (const job of jobs) {
