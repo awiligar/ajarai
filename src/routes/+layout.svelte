@@ -11,3 +11,8 @@
 </svelte:head>
 
 {@render children()}
+<footer class="footer footer-center bg-base-300 p-4 text-base-content sm:footer-horizontal">
+  <aside>
+    <p>© {new Date().getFullYear()} <a href="https://ajarai.my.id">ajarai.my.id</a></p>
+  </aside>
+</footer>

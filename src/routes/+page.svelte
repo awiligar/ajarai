@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Sanitized from '#lib/components/Sanitized.svelte'
+  // import Sanitized from '#lib/components/Sanitized.svelte'
   import { formatRelativeUtcDate } from '#lib/utils/index.ts'
   import { onMount } from 'svelte'
   import type { LayoutData } from './$types'
@@ -9,8 +9,8 @@
     pageState = new HomePageState()
 
   const obj = $derived(data as any),
-    jobs = $derived(obj.jobs as App.Job[]),
-    aboutCodes = $derived(obj.aboutCodes as Record<string, string>)
+    jobs = $derived(obj.jobs as App.Job[])
+    // aboutCodes = $derived(obj.aboutCodes as Record<string, string>)
 
   onMount(() => {
     for (const job of jobs) {
@@ -79,9 +79,9 @@
                   {/each}
                 </ul>
               </div>
-              <div id={`about-${job.id}`} class="list-col-wrap space-y-2">
+              <!-- <div id={`about-${job.id}`} class="list-col-wrap space-y-2">
                 <Sanitized html={aboutCodes[job.id]} />
-              </div>
+              </div> -->
             </li>
           {/each}
         </ul>
@@ -89,8 +89,3 @@
     </div>
   </section>
 </main>
-<footer class="footer footer-center bg-base-300 p-4 text-base-content sm:footer-horizontal">
-  <aside>
-    <p>© {new Date().getFullYear()} <a href="https://ajarai.my.id">ajarai.my.id</a></p>
-  </aside>
-</footer>
