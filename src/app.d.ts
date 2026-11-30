@@ -15,6 +15,11 @@ declare global {
       en: string
       id: string
     }
+    interface LegalSection {
+      id: number
+      title: Localized
+      paragraph: Localized
+    }
     interface Payment {
       amount: number
       currency: string
@@ -34,4 +39,4 @@ declare global {
   }
 }
 
-export {}
+export { }
