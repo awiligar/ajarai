@@ -2,13 +2,13 @@
   // import Sanitized from '#lib/components/Sanitized.svelte'
   // import { formatRelativeUtcDate } from '#lib/utils/index.ts'
   import { onMount } from 'svelte'
-  import type { LayoutData } from './$types'
+  // import type { LayoutData } from './$types'
   // import { HomePageState } from './state.svelte'
 
-  let { data }: { data: LayoutData } = $props()
+  // let { data }: { data: LayoutData } = $props()
     // pageState = new HomePageState()
 
-  const obj = $derived(data as any)
+  // const obj = $derived(data as any)
     // jobs = $derived(obj.jobs as App.Job[])
     // aboutCodes = $derived(obj.aboutCodes as Record<string, string>)
 
