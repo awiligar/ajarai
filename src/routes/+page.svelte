@@ -1,21 +1,21 @@
 <script lang="ts">
-  // import Sanitized from '#lib/components/Sanitized.svelte'
-  // import { formatRelativeUtcDate } from '#lib/utils/index.ts'
+  import Sanitized from '#lib/components/Sanitized.svelte'
+  import { formatRelativeUtcDate } from '#lib/utils/index.ts'
   import { onMount } from 'svelte'
-  // import type { LayoutData } from './$types'
-  // import { HomePageState } from './state.svelte'
+  import type { LayoutData } from './$types'
+  import { HomePageState } from './state.svelte'
 
-  // let { data }: { data: LayoutData } = $props()
-    // pageState = new HomePageState()
+  let { data }: { data: LayoutData } = $props(),
+    pageState = new HomePageState()
 
-  // const obj = $derived(data as any)
-    // jobs = $derived(obj.jobs as App.Job[])
-    // aboutCodes = $derived(obj.aboutCodes as Record<string, string>)
+  const obj = $derived(data as any),
+    jobs = $derived(obj.jobs as App.Job[]),
+    aboutCodes = $derived(obj.aboutCodes as Record<string, string>)
 
   onMount(() => {
-    // for (const job of jobs) {
-    //   pageState.setAboutStyle(`about-${job.id}`)
-    // }
+    for (const job of jobs) {
+      pageState.setAboutStyle(`about-${job.id}`)
+    }
   })
 </script>
 
@@ -51,7 +51,7 @@
       </div>
     </div>
   </secton>
-  <!-- <section class="hero min-h-screen">
+  <section class="hero min-h-screen">
     <div class="hero-content max-w-3xl">
       <div>
         <h2 id="latest-job-openings" class="merriweather px-4 text-3xl font-bold">Lowongan terbaru</h2>
@@ -87,5 +87,5 @@
         </ul>
       </div>
     </div>
-  </section> -->
+  </section>
 </main>
