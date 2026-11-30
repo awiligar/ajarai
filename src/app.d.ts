@@ -7,6 +7,30 @@ declare global {
     // interface PageData {}
     // interface PageState {}
     // interface Platform {}
+    interface AboutCode {
+      id: string
+      code: string
+    }
+    interface Localized {
+      en: string
+      id: string
+    }
+    interface Payment {
+      amount: number
+      currency: string
+      unit: Localized
+    }
+    interface Job {
+      id: string
+      title: Localized
+      platform: string
+      payment: Payment
+      posted: string
+      tags: string[]
+      url: string
+      referalLink: string
+      about: Localized
+    }
   }
 }
 
