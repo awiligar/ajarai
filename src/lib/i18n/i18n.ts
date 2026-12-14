@@ -9,6 +9,17 @@ export default {
     comingSoon: 'Coming soon',
     company: 'Company',
     contact: 'Contact',
+    formMagicLink: {
+      checkInbox: 'Check your inbox',
+      clickInstruction: 'We\'ve sent a sign-in link to your email. Click the link to securely access your account.',
+      emailInstruction: 'We\'ll email you a secure link to access your account.',
+      getLink: 'Get a sign-in link',
+      label: {
+        send: 'Send magic link',
+        sending: 'Sending...'
+      },
+      yourEmail: 'Your email'
+    },
     home: {
       hero: {
         heading: 'Indonesian AI trainer job board',
@@ -38,17 +49,7 @@ export default {
       testYourself: 'Test yourself',
       testYourselfTagline: 'Practice for free.'
     },
-    formMagicLink: {
-      checkInbox: 'Check your inbox',
-      clickInstruction: 'We\'ve sent a sign-in link to your email. Click the link to securely access your account.',
-      getLink: 'Get a sign-in link',
-      emailInstruction: 'We\'ll email you a secure link to access your account.',
-      yourEmail: 'Your email',
-      label: {
-        sending: 'Sending...',
-        send: 'Send magic link'
-      }
-    }
+    verificationInstruction: 'Your sign-in link is being verified. Hang tight, we\'ll take you to your account shortly.'
   },
   'id-ID': {
     aboutUs: 'Tentang kami',
@@ -60,6 +61,17 @@ export default {
     comingSoon: 'Segera hadir',
     company: 'Perusahaan',
     contact: 'Kontak',
+    formMagicLink: {
+      checkInbox: 'Periksa kotak masuk Anda',
+      clickInstruction: 'Kami telah mengirimkan tautan masuk ke email Anda. Klik tautan tersebut untuk mengakses akun Anda dengan aman.',
+      emailInstruction: 'Kami akan mengirimkan tautan aman ke email Anda untuk mengakses akun.',
+      getLink: 'Dapatkan tautan masuk',
+      label: {
+        send: 'Kirim tautan masuk',
+        sending: 'Mengirim...'
+      },
+      yourEmail: 'Email Anda'
+    },
     home: {
       hero: {
         heading: 'Portal lowongan kerja AI trainer untuk orang Indonesia',
@@ -89,16 +101,6 @@ export default {
       testYourself: 'Uji kemampuanmu',
       testYourselfTagline: 'Berlatih secara gratis.'
     },
-    formMagicLink: {
-      checkInbox: 'Periksa kotak masuk Anda',
-      clickInstruction: 'Kami telah mengirimkan tautan masuk ke email Anda. Klik tautan tersebut untuk mengakses akun Anda dengan aman.',
-      getLink: 'Dapatkan tautan masuk',
-      emailInstruction: 'Kami akan mengirimkan tautan aman ke email Anda untuk mengakses akun.',
-      yourEmail: 'Email Anda',
-      label: {
-        sending: 'Mengirim...',
-        send: 'Kirim tautan masuk'
-      }
-    }
+    verificationInstruction: 'Tautan masuk Anda sedang diverifikasi. Harap tunggu sebentar, kami akan segera mengarahkan Anda ke akun Anda.'
   }
 }
