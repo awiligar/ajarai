@@ -1,8 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte'
 
-  import { fetchMe } from '#lib/fetchers/index.ts'
+  import { fetchMe } from '#fetchers'
   import { i18n, shared } from '#lib/shared.svelte.ts'
+  import { formatNumber } from '#utils'
 
   import RelativeTime from '#lib/components/RelativeTime.svelte'
   import Flower2 from '#icons/lucide/Flower2.svelte'
@@ -171,7 +172,7 @@
                     <span>{platform.rating.score}</span>
                   </div>
                   <a class="link text-xs link-hover" href={platform.rating.url} target="_blank" rel="noopener noreferrer" aria-describedby="open-in-new-tab">
-                    {'Truspilot'}
+                    {`${formatNumber(platform.rating.review_count)} Trustpilot review`}
                   </a>
                 </div>
               </div>

@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation'
 
   import { i18n, shared } from '#lib/shared.svelte.ts'
-  import { fetchMe } from '#lib/fetchers/index.ts'
+  import { fetchMe } from '#fetchers'
 
   import type { PageData } from './$types'
 

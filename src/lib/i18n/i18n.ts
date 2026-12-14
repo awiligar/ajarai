@@ -25,7 +25,8 @@ export default {
         cta: 'Explore the Academy',
         heading: 'Start your journey to becoming an AI Trainer from scratch',
         tagline: 'Discover the world of AI training, learn the skills you need, and find your path to launching a career in the field. We’re building this platform to help Indonesians prepare for opportunities as AI Trainers.'
-      }
+      },
+      title: 'Home'
     },
     job: 'Job',
     jobs: 'Jobs',
@@ -34,6 +35,7 @@ export default {
     platforms: 'Platforms',
     privacyPolicy: 'Privacy policy',
     projectStatus: 'Under development',
+    requirements: 'Requirements',
     services: 'services',
     termsOfService: 'Terms of service',
     topics: {
@@ -78,7 +80,8 @@ export default {
         cta: 'Jelajahi Akademi',
         heading: 'Mulai perjalananmu menjadi AI Trainer dari nol',
         tagline: 'Kenali dunia AI training, pelajari keterampilan yang dibutuhkan, dan temukan jalur untuk memulai kariermu. Kami sedang membangun platform ini untuk membantu orang Indonesia mempersiapkan diri menjadi AI Trainer.'
-      }
+      },
+      title: 'Beranda'
     },
     job: 'Pekerjaan',
     jobs: 'Lowongan kerja',
@@ -87,6 +90,7 @@ export default {
     platforms: 'Platform',
     privacyPolicy: 'Kebijakan privasi',
     projectStatus: 'Sedang dikembangkan',
+    requirements: 'Persyaratan',
     services: 'Layanan',
     termsOfService: 'Ketentuan layanan',
     topics: {

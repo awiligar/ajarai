@@ -11,6 +11,8 @@
   let { children }: LayoutProps = $props(),
     pageState = new HomePageState()
 
+  pageState.startViewTransition()
+
   onMount(() => {
     shared.locale = pageState.getLang()
   })

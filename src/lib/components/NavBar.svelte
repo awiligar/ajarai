@@ -13,11 +13,11 @@
       <span class="merriweather hidden text-xl sm:block">AjarAI</span>
     </a>
   </div>
-  <div class="navbar-end" class:opacity-0={shared.pending}>
+  <div class="navbar-end">
     <div class="flex items-center gap-2">
       <LanguageSwitcher />
       {#if !!shared.user.email}
-        <button class="btn btn-circle" popovertarget="popover-1" style="anchor-name:--anchor-1">
+        <button class="btn btn-circle" class:opacity-0={shared.pending} popovertarget="popover-1" style="anchor-name:--anchor-1">
           <span>{shared.user.email[0]}</span>
         </button>
         <ul class="menu dropdown dropdown-end w-52 rounded-box bg-base-100 shadow-sm" popover id="popover-1" style="position-anchor:--anchor-1">

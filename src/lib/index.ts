@@ -115,7 +115,17 @@ export const getJobs = async (): Promise<ApiResponse<App.Job[]>> => {
   return res
 }
 
+export const getJob = async (slug: string): Promise<ApiResponse<App.Job>> => {
+  const res = await get(`${jobs}/${slug}`)
+  return res
+}
+
 export const getPlatforms = async (): Promise<ApiResponse<App.Platform[]>> => {
   const res = await get(platforms)
+  return res
+}
+
+export const getPlatform = async (slug: string): Promise<ApiResponse<App.Platform>> => {
+  const res = await get(`${platforms}/${slug}`)
   return res
 }
