@@ -2,17 +2,27 @@
   import './layout.css'
   import favicon from '#lib/assets/favicon.svg'
   import type { LayoutProps } from './$types'
+  import Footer from '#lib/components/Footer.svelte'
+  import { i18n, shared } from '#lib/shared.svelte.ts'
+  import { onMount } from 'svelte'
+  import { HomePageState } from './state.svelte'
+  import NavBar from '#lib/components/NavBar.svelte'
 
-  let { children }: LayoutProps = $props()
+  let { children }: LayoutProps = $props(),
+    pageState = new HomePageState()
+
+  onMount(() => {
+    shared.locale = pageState.getLang()
+  })
 </script>
 
 <svelte:head>
   <link rel="icon" href={favicon} />
 </svelte:head>
 
+<header class="grid justify-center">
+  <aside><span class="badge badge-soft badge-xs">{i18n('projectStatus')}</span></aside>
+</header>
+<NavBar />
 {@render children()}
-<footer class="footer footer-center bg-base-300 p-4 text-base-content sm:footer-horizontal">
-  <aside>
-    <p>© {new Date().getFullYear()} <a href="https://ajarai.my.id">ajarai.my.id</a></p>
-  </aside>
-</footer>
+<Footer />

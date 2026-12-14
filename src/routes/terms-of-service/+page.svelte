@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { i18n, shared } from '#lib/shared.svelte.ts'
   import { TermsOfServicePageState } from './state.svelte'
 
   let pageState = new TermsOfServicePageState()
@@ -28,15 +29,15 @@
 
 <main>
   <section class="hero">
-    <div class="hero-content max-w-xl">
+    <div class="hero-content max-w-xl py-20">
       <div>
-        <h1 id="terms-of-service" class="merriweather font-bold">Terms of service</h1>
+        <h1 id="terms-of-service" class="merriweather font-bold">{i18n('termsOfService')}</h1>
         <ol class="list">
           {#each pageState.termsOfService as tos, i (tos.id)}
             <li class="list-row">
               <div>
-                <h2 class="merriweather">{`${i + 1}. ${tos.title.en}`}</h2>
-                <p>{tos.paragraph.en}</p>
+                <h2 class="merriweather">{`${i + 1}. ${tos.title[shared.locale]}`}</h2>
+                <p>{tos.paragraph[shared.locale]}</p>
               </div>
             </li>
           {/each}

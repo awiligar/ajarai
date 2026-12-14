@@ -1,12 +1,21 @@
-import jobs from '#lib/assets/jobs.json'
-import { compile } from 'mdsvex'
+import { getJobs, getPlatforms } from '#lib'
+import { shared } from '#lib/shared.svelte.ts'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async () => {
-  const openJobs: App.Job[] = jobs
-  const aboutCodes: Record<string, string> = {}
-  for (const job of openJobs) {
-    aboutCodes[job.id] = compile(job.about.id).code
+  let savedJobs: App.Job[] = []
+  let savedPlatforms: App.Platform[] = []
+  if (shared.jobs.length) {
+    savedJobs = shared.jobs
+  } else {
+    const res = await getJobs()
+    savedJobs = res.data!
   }
-  return { jobs: openJobs, aboutCodes }
+  if (shared.platforms.length) {
+    savedPlatforms = shared.platforms
+  } else {
+    const res = await getPlatforms()
+    savedPlatforms = res.data!
+  }
+  return { jobs: savedJobs, platforms: savedPlatforms }
 }

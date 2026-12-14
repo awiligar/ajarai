@@ -1,21 +1,37 @@
 <script lang="ts">
-  import Sanitized from '#lib/components/Sanitized.svelte'
-  import { formatRelativeUtcDate } from '#lib/utils/index.ts'
   import { onMount } from 'svelte'
+
+  import { fetchMe } from '#lib/fetchers/index.ts'
+  import { i18n, shared } from '#lib/shared.svelte.ts'
+
+  import RelativeTime from '#lib/components/RelativeTime.svelte'
+  import Flower2 from '#icons/lucide/Flower2.svelte'
+  import FlaskConical from '#icons/lucide/FlaskConical.svelte'
+  import MessagesCircle from '#icons/lucide/MessagesCircle.svelte'
+  import NotebookPen from '#icons/lucide/NotebookPen.svelte'
+  import Sprout from '#icons/lucide/Sprout.svelte'
+  import ToyBrick from '#icons/lucide/ToyBrick.svelte'
+
   import type { LayoutData } from './$types'
-  import { HomePageState } from './state.svelte'
+  import { AcademyPageState } from './academy/state.svelte'
 
   let { data }: { data: LayoutData } = $props(),
-    pageState = new HomePageState()
+    academyPageState = new AcademyPageState()
 
   const obj = $derived(data as any),
     jobs = $derived(obj.jobs as App.Job[]),
-    aboutCodes = $derived(obj.aboutCodes as Record<string, string>)
+    platforms = $derived(obj.platforms as App.Platform[])
+
+  const onUser = async () => {
+    if (!shared.user.id) {
+      const res = await fetchMe()
+      shared.user = res as App.User
+    }
+    shared.pending = false
+  }
 
   onMount(() => {
-    for (const job of jobs) {
-      pageState.setAboutStyle(`about-${job.id}`)
-    }
+    onUser()
   })
 </script>
 
@@ -40,52 +56,129 @@
   <meta name="twitter:site" content="@irhasdev" />
 </svelte:head>
 
-<header></header>
 <main>
-  <secton class="hero min-h-screen bg-base-200">
-    <div class="hero-content text-center">
-      <div class="max-w-xl">
-        <h1 class="merriweather text-5xl font-bold">Jalan Masuk Kerja AI Trainer untuk Orang Indonesia</h1>
-        <p class="py-6">Belajar jadi AI trainer dari nol. Pahami dasarnya, ketahui alasan pelamar diterima atau ditolak, hindari kesalahan umum, dan temukan lowongan pilihan yang memang butuh orang Indonesia.</p>
-        <div class="badge badge-warning">Sedang dikembangkan</div>
+  <secton class="hero bg-base-200">
+    <div class="hero-content max-w-3xl">
+      <div class="text-center sm:p-10">
+        <h1 class="merriweather text-3xl font-bold">{i18n('home.hero.heading')}</h1>
+        <p class="py-6 text-sm">{i18n('home.hero.tagline')}</p>
       </div>
     </div>
   </secton>
-  <section class="hero min-h-screen">
-    <div class="hero-content max-w-3xl">
-      <div>
-        <h2 id="latest-job-openings" class="merriweather px-4 text-3xl font-bold">Lowongan terbaru</h2>
-        <ul class="list py-6">
+  <secton class="hero bg-base-200">
+    <div class="hero-content w-full max-w-3xl">
+      <div class="w-full">
+        <h2 class="merriweather text-xl font-bold">{i18n('jobs')}</h2>
+        <ul class="flex flex-wrap gap-2 py-6">
           {#each jobs as job (job.id)}
-            {@const href = !!job.referalLink ? job.referalLink : job.url}
-            <li class="list-row">
-              <div>
-                <p class="text-sm leading-5">
-                  {job.payment.amount}
-                  {job.payment.currency}
-                  {job.payment.unit.id}
-                </p>
-                <a class="link text-lg font-bold link-hover" {href} target="_blank" rel="noopener noreferrer" aria-describedby="open-in-new-tab">
-                  {job.title.id}
-                </a>
-                <div class="flex gap-3 opacity-60">
-                  <p class="font-semibold">{job.platform}</p>
-                  <span>•</span>
-                  <time datetime={job.posted}>{formatRelativeUtcDate(job.posted, 'id')}</time>
-                </div>
-                <ul class="flex flex-wrap gap-2 pt-2">
-                  {#each job.tags as tag}
-                    <li class="badge badge-sm badge-info">{tag}</li>
-                  {/each}
-                </ul>
+            {@const platform = platforms.filter((v) => v.id === job.platform_id)[0]}
+            {@const pay = job.pay_min === job.pay_max ? `${job.pay_max}` : `${job.pay_min}-${job.pay_max}`}
+            <li class="w-full rounded-box border-1 border-base-content/10 bg-base-100 sm:max-w-xs">
+              <div class="p-10">
+                <figure class="inline-block overflow-hidden rounded-box border-1 border-base-300 bg-base-100">
+                  <img src={platform.logo_url} alt={job.title['en-US']} width="50" height="50" />
+                </figure>
               </div>
-              <div id={`about-${job.id}`} class="list-col-wrap space-y-2">
-                <Sanitized html={aboutCodes[job.id]} />
+              <div class="p-6">
+                <h3 class="merriweather font-lg font-bold">{job.title[shared.locale]}</h3>
+                <div class="flex items-center gap-2 opacity-80">
+                  <span class="text-sm">{platform.name}</span>
+                  <span class="text-xs font-thin">{'•'}</span>
+                  <RelativeTime class="text-sm" date={job.created_at} />
+                </div>
+                <p class="leading-0">
+                  <span class="text-2xl text-info">{pay}</span>
+                  <span class="text-sm">{`${job.pay_currency}`}</span>
+                  <br />
+                  <span class="text-xs">{`/${job.pay_unit}`}</span>
+                </p>
+              </div>
+              <div class="flex justify-end p-6">
+                <a class="btn btn-ghost" href={job.apply_url} target="_blank" rel="noopener noreferrer" aria-describedby="open-in-new-tab">
+                  <span>{'→'}</span>
+                </a>
               </div>
             </li>
           {/each}
         </ul>
       </div>
     </div>
-  </section>
+  </secton>
+  <secton class="hero bg-base-200">
+    <div class="hero-content w-full max-w-3xl">
+      <div class="w-full">
+        <h2 class="merriweather text-xl font-bold">{i18n('platforms')}</h2>
+        <ul class="list py-6">
+          {#each platforms as platform (platform.id)}
+            <li class="list-row">
+              <figure class="overflow-hidden rounded-box border-1 border-base-300 bg-base-100">
+                <img src={platform.logo_url} alt={platform.name} width="50" height="50" />
+              </figure>
+              <div>
+                <a class="merriweather link text-lg font-bold link-hover" href={platform.website_url} target="_blank" rel="noopener noreferrer" aria-describedby="open-in-new-tab">
+                  {platform.name}
+                </a>
+                <div class="flex items-center gap-2">
+                  <div class="badge badge-soft badge-warning">
+                    <div class="rating rating-xs">
+                      <input id={platform.id} name={platform.id} type="radio" class="mask bg-orange-400 mask-star" aria-label="star" checked />
+                    </div>
+                    <span>{platform.rating.score}</span>
+                  </div>
+                  <a class="link text-xs link-hover" href={platform.rating.url} target="_blank" rel="noopener noreferrer" aria-describedby="open-in-new-tab">
+                    {'Truspilot'}
+                  </a>
+                </div>
+              </div>
+              <button class="btn btn-ghost" type="button">
+                <span>{'→'}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      </div>
+    </div>
+  </secton>
+  <secton class="hero bg-base-200">
+    <div class="hero-content w-full max-w-4xl pb-20">
+      <div class="w-full">
+        <header class="my-6">
+          <h1 class="merriweather text-xl font-bold">{i18n('academy')}</h1>
+        </header>
+        <ul class="list">
+          {#each academyPageState.topics as topic (topic.id)}
+            <li class="list-row">
+              {#if topic.heading === 'coreSkills'}
+                <Flower2 />
+              {:else if topic.heading === 'technicalPath'}
+                <ToyBrick />
+              {:else if topic.heading === 'domainExpertPath'}
+                <FlaskConical />
+              {:else if topic.heading === 'interviewPrep'}
+                <MessagesCircle />
+              {:else if topic.heading === 'testYourself'}
+                <NotebookPen />
+              {:else}
+                <Sprout />
+              {/if}
+              <div>
+                {#if topic.required}
+                  <h3 class="merriweather font-bold">
+                    {i18n(`topics.${topic.heading}`)}
+                    <span class="font-thin text-error">*</span>
+                  </h3>
+                {:else}
+                  <h3 class="merriweather font-bold">{i18n(`topics.${topic.heading}`)}</h3>
+                {/if}
+              </div>
+              <p class="list-col-wrap text-xs">{i18n(`topics.${topic.tagline}`)}</p>
+              <button class="btn btn-xs">
+                <span>{i18n('comingSoon')}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      </div>
+    </div>
+  </secton>
 </main>

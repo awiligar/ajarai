@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { i18n, shared } from '#lib/shared.svelte.ts'
   import { PrivacyPolicyPageState } from './state.svelte'
 
   let pageState = new PrivacyPolicyPageState()
@@ -28,15 +29,15 @@
 
 <main>
   <section class="hero">
-    <div class="hero-content max-w-xl">
+    <div class="hero-content max-w-xl py-20">
       <div>
-        <h1 id="privacy-policy" class="merriweather font-bold">Privacy policy</h1>
+        <h1 id="privacy-policy" class="merriweather font-bold">{i18n('privacyPolicy')}</h1>
         <ol class="list">
           {#each pageState.privacyPolicy as policy, i (policy.id)}
             <li class="list-row">
               <div>
-                <h2 class="merriweather">{`${i + 1}. ${policy.title.en}`}</h2>
-                <p>{policy.paragraph.en}</p>
+                <h2 class="merriweather">{`${i + 1}. ${policy.title[shared.locale]}`}</h2>
+                <p>{policy.paragraph[shared.locale]}</p>
               </div>
             </li>
           {/each}
