@@ -10,7 +10,7 @@
   <div class="navbar-start">
     <a class="btn btn-ghost" href="/">
       <BrandLogo class="h-8 w-8" />
-      <span class="merriweather text-xl">AjarAI</span>
+      <span class="merriweather hidden text-xl sm:block">AjarAI</span>
     </a>
   </div>
   <div class="navbar-end" class:opacity-0={shared.pending}>

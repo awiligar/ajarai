@@ -21,7 +21,7 @@
 </svelte:head>
 
 <header class="grid justify-center">
-  <aside><span class="badge badge-soft badge-xs">{i18n('projectStatus')}</span></aside>
+  <aside class="shimmer"><span class="badge badge-soft badge-xs">{i18n('projectStatus')}</span></aside>
 </header>
 <NavBar />
 {@render children()}

@@ -22,8 +22,9 @@ export default {
     },
     home: {
       hero: {
-        heading: 'Indonesian AI trainer job board',
-        tagline: 'Learn how to become an AI trainer from scratch. Understand the fundamentals, learn why applicants are accepted or rejected, avoid common mistakes, and discover curated job openings specifically seeking Indonesian candidates.'
+        cta: 'Explore the Academy',
+        heading: 'Start your journey to becoming an AI Trainer from scratch',
+        tagline: 'Discover the world of AI training, learn the skills you need, and find your path to launching a career in the field. We’re building this platform to help Indonesians prepare for opportunities as AI Trainers.'
       }
     },
     job: 'Job',
@@ -74,8 +75,9 @@ export default {
     },
     home: {
       hero: {
-        heading: 'Portal lowongan kerja AI trainer untuk orang Indonesia',
-        tagline: 'Pelajari cara menjadi AI trainer dari nol. Pahami dasar-dasarnya, pelajari alasan pelamar diterima atau ditolak, hindari kesalahan umum, dan temukan lowongan kerja pilihan yang secara khusus mencari kandidat dari Indonesia.'
+        cta: 'Jelajahi Akademi',
+        heading: 'Mulai perjalananmu menjadi AI Trainer dari nol',
+        tagline: 'Kenali dunia AI training, pelajari keterampilan yang dibutuhkan, dan temukan jalur untuk memulai kariermu. Kami sedang membangun platform ini untuk membantu orang Indonesia mempersiapkan diri menjadi AI Trainer.'
       }
     },
     job: 'Pekerjaan',

@@ -58,10 +58,55 @@
 
 <main>
   <secton class="hero bg-base-200">
-    <div class="hero-content max-w-3xl">
+    <div class="hero-content max-w-xl">
       <div class="text-center sm:p-10">
         <h1 class="merriweather text-3xl font-bold">{i18n('home.hero.heading')}</h1>
         <p class="py-6 text-sm">{i18n('home.hero.tagline')}</p>
+        <a class="btn btn-soft btn-primary btn-sm" href="/academy">
+          <span>{i18n('home.hero.cta')}</span>
+        </a>
+      </div>
+    </div>
+  </secton>
+  <secton class="hero bg-base-200">
+    <div class="hero-content w-full max-w-4xl pb-20">
+      <div class="w-full">
+        <header class="my-6">
+          <h1 class="merriweather text-xl font-bold">{i18n('academy')}</h1>
+        </header>
+        <ul class="list">
+          {#each academyPageState.topics as topic, i (topic.id)}
+            <li class="list-row" class:hidden={i > 0}>
+              {#if topic.heading === 'coreSkills'}
+                <Flower2 />
+              {:else if topic.heading === 'technicalPath'}
+                <ToyBrick />
+              {:else if topic.heading === 'domainExpertPath'}
+                <FlaskConical />
+              {:else if topic.heading === 'interviewPrep'}
+                <MessagesCircle />
+              {:else if topic.heading === 'testYourself'}
+                <NotebookPen />
+              {:else}
+                <Sprout />
+              {/if}
+              <div>
+                {#if topic.required}
+                  <h3 class="merriweather font-bold">
+                    {i18n(`topics.${topic.heading}`)}
+                    <span class="font-thin text-error">*</span>
+                  </h3>
+                {:else}
+                  <h3 class="merriweather font-bold">{i18n(`topics.${topic.heading}`)}</h3>
+                {/if}
+              </div>
+              <p class="list-col-wrap text-xs">{i18n(`topics.${topic.tagline}`)}</p>
+              <button class="btn btn-xs">
+                <span>{i18n('comingSoon')}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
       </div>
     </div>
   </secton>
@@ -132,48 +177,6 @@
               </div>
               <button class="btn btn-ghost" type="button">
                 <span>{'→'}</span>
-              </button>
-            </li>
-          {/each}
-        </ul>
-      </div>
-    </div>
-  </secton>
-  <secton class="hero bg-base-200">
-    <div class="hero-content w-full max-w-4xl pb-20">
-      <div class="w-full">
-        <header class="my-6">
-          <h1 class="merriweather text-xl font-bold">{i18n('academy')}</h1>
-        </header>
-        <ul class="list">
-          {#each academyPageState.topics as topic (topic.id)}
-            <li class="list-row">
-              {#if topic.heading === 'coreSkills'}
-                <Flower2 />
-              {:else if topic.heading === 'technicalPath'}
-                <ToyBrick />
-              {:else if topic.heading === 'domainExpertPath'}
-                <FlaskConical />
-              {:else if topic.heading === 'interviewPrep'}
-                <MessagesCircle />
-              {:else if topic.heading === 'testYourself'}
-                <NotebookPen />
-              {:else}
-                <Sprout />
-              {/if}
-              <div>
-                {#if topic.required}
-                  <h3 class="merriweather font-bold">
-                    {i18n(`topics.${topic.heading}`)}
-                    <span class="font-thin text-error">*</span>
-                  </h3>
-                {:else}
-                  <h3 class="merriweather font-bold">{i18n(`topics.${topic.heading}`)}</h3>
-                {/if}
-              </div>
-              <p class="list-col-wrap text-xs">{i18n(`topics.${topic.tagline}`)}</p>
-              <button class="btn btn-xs">
-                <span>{i18n('comingSoon')}</span>
               </button>
             </li>
           {/each}
