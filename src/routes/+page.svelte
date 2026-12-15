@@ -59,9 +59,9 @@
 
 <main>
   <secton class="hero bg-base-200">
-    <div class="hero-content max-w-xl">
+    <div class="hero-content max-w-xl md:max-w-3xl">
       <div class="text-center sm:p-10">
-        <h1 class="merriweather text-3xl font-bold">{i18n('home.hero.heading')}</h1>
+        <h1 class="merriweather text-3xl font-bold md:text-5xl">{i18n('home.hero.heading')}</h1>
         <p class="py-6 text-sm">{i18n('home.hero.tagline')}</p>
         <a class="btn btn-soft btn-primary btn-sm" href="/academy">
           <span>{i18n('home.hero.cta')}</span>

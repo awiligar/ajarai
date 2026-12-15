@@ -5,10 +5,20 @@
   import NotebookPen from '#lib/components/icons/lucide/NotebookPen.svelte'
   import Sprout from '#lib/components/icons/lucide/Sprout.svelte'
   import ToyBrick from '#lib/components/icons/lucide/ToyBrick.svelte'
-  import { i18n } from '#lib/shared.svelte.ts'
+  import { i18n, shared } from '#lib/shared.svelte.ts'
+  import { onMount } from 'svelte'
+  import type { PageData } from './$types'
   import { AcademyPageState } from './state.svelte'
 
-  let pageState = new AcademyPageState()
+  let pageState = new AcademyPageState(),
+    { data }: { data: PageData } = $props()
+
+  const obj = $derived(data as any),
+    academy = $derived(obj.academy as App.AcademyArticle[])
+
+  onMount(() => {
+    pageState.onModuleCount(academy)
+  })
 </script>
 
 <secton class="hero bg-base-200">
@@ -21,17 +31,17 @@
         {#each pageState.topics as topic (topic.id)}
           <li class="list-row">
             {#if topic.heading === 'coreSkills'}
-              <Flower2 />
+              <Flower2 class="hidden sm:block" />
             {:else if topic.heading === 'technicalPath'}
-              <ToyBrick />
+              <ToyBrick class="hidden sm:block" />
             {:else if topic.heading === 'domainExpertPath'}
-              <FlaskConical />
+              <FlaskConical class="hidden sm:block" />
             {:else if topic.heading === 'interviewPrep'}
-              <MessagesCircle />
+              <MessagesCircle class="hidden sm:block" />
             {:else if topic.heading === 'testYourself'}
-              <NotebookPen />
+              <NotebookPen class="hidden sm:block" />
             {:else}
-              <Sprout />
+              <Sprout class="hidden sm:block" />
             {/if}
             <div>
               {#if topic.required}
@@ -43,10 +53,25 @@
                 <h3 class="merriweather font-bold">{i18n(`topics.${topic.heading}`)}</h3>
               {/if}
             </div>
-            <p class="list-col-wrap text-xs">{i18n(`topics.${topic.tagline}`)}</p>
-            <button class="btn btn-xs">
-              <span>{i18n('comingSoon')}</span>
-            </button>
+            <div class="list-col-wrap text-xs">
+              <span>{i18n(`topics.${topic.tagline}`)}</span>
+              {#if academy.filter((v) => v.category.slug === topic.category).length}
+                <div class="my-3 rounded-box bg-base-100">
+                  <ul class="menu w-full">
+                    {#each academy.filter((v) => v.category.slug === topic.category) as article (article.id)}
+                      <li><a class="w-full" href={`/academy/${article.slug}`}>{article.title[shared.locale]}</a></li>
+                    {/each}
+                  </ul>
+                </div>
+              {/if}
+            </div>
+            {#if topic.moduleCount < 1}
+              <div class="grid justify-end whitespace-nowrap">
+                <button class="btn btn-xs">
+                  <span>{i18n('comingSoon')}</span>
+                </button>
+              </div>
+            {/if}
           </li>
         {/each}
       </ul>

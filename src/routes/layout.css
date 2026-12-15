@@ -1,6 +1,7 @@
+@import url('../lib/styles/fonts.css');
 @import url('../lib/styles/shimmer.css');
 @import 'tailwindcss';
-@plugin "@tailwindcss/typography";
+@plugin '@tailwindcss/typography';
 @plugin 'daisyui';
 
 @theme {
@@ -75,8 +76,4 @@
   --border: 1px;
   --depth: 1;
   --noise: 0;
-}
-
-.merriweather {
-  font-family: "Merriweather", Georgia, serif;
 }

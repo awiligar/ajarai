@@ -85,6 +85,78 @@ declare global {
       created_at: string
       updated_at: string
     }
+    interface Category {
+      slug: string
+      name: I18n
+    }
+    interface BaseBlock {
+      id: string
+      type: string
+      preview?: boolean
+      showAfterAnswered?: boolean
+      [extra: string]: unknown
+    }
+    interface ParagraphBlock extends BaseBlock {
+      type: "paragraph"
+      text: I18n
+    }
+    interface MarkdownBlock extends BaseBlock {
+      type: "markdown"
+      text: I18n
+    }
+    interface HeadingBlock extends BaseBlock {
+      type: "heading"
+      level?: 1 | 2 | 3 | 4 | 5 | 6
+      text: I18n
+    }
+    interface CalloutBlock extends BaseBlock {
+      type: "callout"
+      variant?: "tip" | "info" | "warning" | (string & {})
+      text: I18n
+    }
+    interface QuizBlock extends BaseBlock {
+      type: "quiz"
+      question: I18n
+      options: { id: string; label: I18n }[]
+      correctAnswer?: string
+      explanation?: I18n
+    }
+    interface FlashcardsBlock extends BaseBlock {
+      type: "flashcards"
+      cards: { id: string; front: I18n; back: I18n; flipped?: boolean }[]
+    }
+    interface SelectionBlock extends BaseBlock {
+      type: "selection"
+      correct_answer?: "A" | "B"
+      label_a?: I18n
+      label_b?: I18n
+      text_a?: I18n
+      text_b?: I18n
+      blocks?: Block[]
+    }
+    interface AiVibeCheckBlock extends BaseBlock {
+      type: "ai_vibe_check"
+      selection?: string
+    }
+    interface UnknownBlock extends BaseBlock {
+      type: string
+    }
+    type KnownBlock = | ParagraphBlock | MarkdownBlock | HeadingBlock | CalloutBlock | QuizBlock | FlashcardsBlock | SelectionBlock | AiVibeCheckBlock
+    type Block = KnownBlock | UnknownBlock
+    interface AcademyArticle {
+      schema_version: string
+      type: "academy_article"
+      id: string
+      slug: string
+      title: I18n
+      excerpt?: I18n
+      description?: I18n
+      summary?: I18n
+      tags?: string[]
+      blocks: Block[]
+      category: Category
+      [extra: string]: unknown
+    }
   }
 }
 

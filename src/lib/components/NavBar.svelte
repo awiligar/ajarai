@@ -6,7 +6,7 @@
   import LanguageSwitcher from './LanguageSwitcher.svelte'
 </script>
 
-<nav class="navbar border-b-1 border-base-300">
+<nav class="navbar sticky top-0 z-20 border-b-1 border-base-300 bg-base-200">
   <div class="navbar-start">
     <a class="btn btn-ghost" href="/">
       <BrandLogo class="h-8 w-8" />

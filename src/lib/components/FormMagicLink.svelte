@@ -14,8 +14,6 @@
 
     const email = formData.get('email') as string
 
-    console.log(email)
-
     pending = true
     const res = await fetchMagicLink({ email })
 

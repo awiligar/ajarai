@@ -84,7 +84,8 @@ const magicLink = publicEnv.magicLink,
   me = publicEnv.me,
   logout = publicEnv.logout,
   jobs = publicEnv.jobs,
-  platforms = publicEnv.platforms
+  platforms = publicEnv.platforms,
+  academy = publicEnv.academy
 
 export type ApiResponse<T> = App.ApiSuccess<T> | App.ApiError
 
@@ -127,5 +128,15 @@ export const getPlatforms = async (): Promise<ApiResponse<App.Platform[]>> => {
 
 export const getPlatform = async (slug: string): Promise<ApiResponse<App.Platform>> => {
   const res = await get(`${platforms}/${slug}`)
+  return res
+}
+
+export const getAcademyArticles = async (): Promise<ApiResponse<App.AcademyArticle[]>> => {
+  const res = await get(academy)
+  return res
+}
+
+export const getAcademyArticlesBySlug = async (slug: string): Promise<ApiResponse<App.AcademyArticle>> => {
+  const res = await get(`${academy}?slug=${slug}`)
   return res
 }
