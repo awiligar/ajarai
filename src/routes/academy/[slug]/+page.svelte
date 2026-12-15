@@ -14,7 +14,7 @@
   <div class="breadcrumbs text-xs">
     <ul>
       <li><a href="/">{i18n('home.title')}</a></li>
-      <li><a href="/platforms">{i18n('academy')}</a></li>
+      <li><a href="/academy">{i18n('academy')}</a></li>
       <li>{articles[0].title[shared.locale]}</li>
     </ul>
   </div>
