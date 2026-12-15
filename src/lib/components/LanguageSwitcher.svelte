@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { shared } from '#lib/shared.svelte.ts'
-  import i18n from '#lib/i18n/i18n.ts'
+  import { i18n, shared } from '#lib/shared.svelte.ts'
+  import t9n from '#lib/i18n/i18n.ts'
+  import Globe from './icons/lucide/Globe.svelte'
 
   const onChange = (event: Event & { currentTarget: EventTarget & HTMLInputElement }) => {
     localStorage.setItem('lang', event.currentTarget.value)
@@ -8,8 +9,12 @@
   }
 </script>
 
-<div class="join" role="radiogroup" id="group-language-switcher">
-  {#each Object.keys(i18n) as locale}
-    <input class="btn join-item btn-xs" type="radio" name="options" id={locale} value={locale} aria-label={locale} bind:group={shared.locale} onchange={onChange} />
-  {/each}
+<div class="flex items-center gap-1 rounded-box border-1 border-base-content/20 bg-base-200 p-1">
+  <Globe class="h-[1em] hidden sm:block opacity-60" />
+  <div class="join" role="radiogroup" id="group-language-switcher">
+    {#each Object.keys(t9n) as locale}
+      {@const label = i18n(`languages.${locale.split('-')[0]}`)}
+      <input class="btn join-item btn-xs" type="radio" name="options" id={locale} value={locale} aria-label={`${label}`} bind:group={shared.locale} onchange={onChange} />
+    {/each}
+  </div>
 </div>

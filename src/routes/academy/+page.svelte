@@ -5,10 +5,10 @@
   import NotebookPen from '#lib/components/icons/lucide/NotebookPen.svelte'
   import Sprout from '#lib/components/icons/lucide/Sprout.svelte'
   import ToyBrick from '#lib/components/icons/lucide/ToyBrick.svelte'
-  import { i18n, shared } from '#lib/shared.svelte.ts'
   import { onMount } from 'svelte'
   import type { PageData } from './$types'
   import { AcademyPageState } from './state.svelte'
+  import { i18n, shared } from '#lib/shared.svelte.ts'
 
   let pageState = new AcademyPageState(),
     { data }: { data: PageData } = $props()
@@ -59,7 +59,12 @@
                 <div class="my-3 rounded-box bg-base-100">
                   <ul class="menu w-full">
                     {#each academy.filter((v) => v.category.slug === topic.category) as article (article.id)}
-                      <li><a class="w-full" href={`/academy/${article.slug}`}>{article.title[shared.locale]}</a></li>
+                      {@const href = `/academy/${shared.locale.split('-')[0]}/${article.slug}`}
+                      <li>
+                        <a class="w-full" hreflang={shared.locale} {href}>
+                          {article.title[shared.locale]}
+                        </a>
+                      </li>
                     {/each}
                   </ul>
                 </div>

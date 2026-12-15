@@ -155,6 +155,23 @@ declare global {
       tags?: string[]
       blocks: Block[]
       category: Category
+      cover_url: string | null
+      created_at: string
+      updated_at: string
+      published_at: string | null
+      content_truncated: boolean
+      access: string
+      author_id: string
+      sort_order: number
+      is_featured: boolean
+      status: string
+      platform_id: string | null
+      allow_interaction: boolean
+      show_progress: boolean
+      difficulty: string
+      estimated_minutes: number
+      youtube_id: string | null
+      kind: string
       [extra: string]: unknown
     }
   }

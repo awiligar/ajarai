@@ -1,15 +1,16 @@
 <script>
   import { i18n } from '#lib/shared.svelte.ts'
   import BrandLogo from './BrandLogo.svelte'
+  import LanguageSwitcher from './LanguageSwitcher.svelte'
 </script>
 
-<footer class="footer bg-base-300 p-10 text-base-content sm:footer-horizontal">
+<footer class="footer bg-base-300 p-10 sm:footer-horizontal">
   <aside>
     <BrandLogo class="h-25 w-25" />
     <p>
       © {new Date().getFullYear()}
       <br />
-      <a href="/">{'ajarai.my.id'}</a>
+      <a class="link link-hover" href="/">{'ajarai.my.id'}</a>
     </p>
   </aside>
   <nav>
@@ -29,4 +30,10 @@
     <a class="link link-hover" href="/terms-of-service">{i18n('termsOfService')}</a>
     <a class="link link-hover" href="/privacy-policy">{i18n('privacyPolicy')}</a>
   </nav>
+</footer>
+<footer class="footer footer-center footer-horizontal bg-base-300 p-10 sm:footer-vertical">
+  <aside></aside>
+  <div>
+    <LanguageSwitcher />
+  </div>
 </footer>

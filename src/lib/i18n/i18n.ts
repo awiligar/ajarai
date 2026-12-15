@@ -30,6 +30,10 @@ export default {
     },
     job: 'Job',
     jobs: 'Jobs',
+    languages: {
+      en: 'English (United States)',
+      id: 'Indonesian'
+    },
     legal: 'Legal',
     platform: 'Platforms',
     platforms: 'Platforms',
@@ -85,6 +89,10 @@ export default {
     },
     job: 'Pekerjaan',
     jobs: 'Lowongan kerja',
+    languages: {
+      en: 'Inggris (Amerika Serikat)',
+      id: 'Indonesia'
+    },
     legal: 'Informasi hukum',
     platform: 'Platform',
     platforms: 'Platform',
