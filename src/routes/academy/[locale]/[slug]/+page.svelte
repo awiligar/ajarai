@@ -1,20 +1,28 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import { compile } from 'mdsvex'
+  import Heading from '#blocks/Heading.svelte'
   import Sanitized from '#lib/components/Sanitized.svelte'
   import i18n from '#lib/i18n/i18n.ts'
   import type { PageData } from './$types'
+  import { AcademyArticlePageState } from './state.svelte'
 
   const localeMap: Record<string, string> = { en: 'en-US', id: 'id-ID' }
 
-  let { data }: { data: PageData } = $props()
+  let { data }: { data: PageData } = $props(),
+    pageState = new AcademyArticlePageState()
 
   const obj = $derived(data as any),
     locale = $derived(localeMap[obj.locale as string] as 'id-ID' | 'en-US'),
     articles = $derived(obj.articles as App.AcademyArticle[])
+
+  onMount(() => {
+    pageState.buildSelectionMap(articles[0])
+  })
 </script>
 
 <svelte:head>
-  <title>{articles[0].title[locale]}</title>
+  <title>{`${articles[0].title[locale]} | AjarAI`}</title>
   <meta name="description" content={articles[0].description![locale]} />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${articles[0].slug}`} />
@@ -65,7 +73,58 @@
           {:else if block.type === 'paragraph'}
             <p>{(block as App.ParagraphBlock).text[locale]}</p>
           {:else if block.type === 'heading'}
-            <h2 class="merriweather">{(block as App.HeadingBlock).text[locale]}</h2>
+            <Heading headingBlock={block as App.HeadingBlock} {locale} />
+          {:else if block.type === 'selection'}
+            <form class="selection-block grid gap-4 sm:grid-cols-2 sm:gap-2">
+              <label class="selection-block-radio rounded-box border-1 border-base-300 bg-base-100 p-4 text-sm" for={`${block.type}_${block.id}_a`}>
+                <span class="selection-block-label badge badge-sm">{(block as App.SelectionBlock).label_a![locale]}</span>
+                {(block as App.SelectionBlock).text_a![locale]}
+                <input
+                  class="block opacity-0"
+                  class:is-correct={!!pageState.selectionMap[block.id] && pageState.selectionMap[block.id] === block.correct_answer}
+                  class:is-incorrect={!!pageState.selectionMap[block.id] && pageState.selectionMap[block.id] !== block.correct_answer}
+                  type="radio"
+                  id={`${block.type}_${block.id}_a`}
+                  name={`${block.type}_${block.id}_a`}
+                  value="a"
+                  disabled={!!pageState.selectionMap[block.id] && pageState.selectionMap[block.id] === 'b'}
+                  bind:group={pageState.selectionMap[block.id]}
+                />
+                {#if !!pageState.selectionMap[block.id] && pageState.selectionMap[block.id] === 'a'}
+                  <span class={`selection-block-badge badge badge-sm ${block.correct_answer === 'a' ? 'badge-success' : 'badge-error'}`}>
+                    {#if block.correct_answer === 'a'}
+                      {i18n[locale].answers.correct}
+                    {:else}
+                      {i18n[locale].answers.incorrect}
+                    {/if}
+                  </span>
+                {/if}
+              </label>
+              <label class="selection-block-radio rounded-box border-1 border-base-300 bg-base-100 p-4 text-sm" for={`${block.type}_${block.id}_b`}>
+                <span class="selection-block-label badge badge-sm">{(block as App.SelectionBlock).label_b![locale]}</span>
+                {(block as App.SelectionBlock).text_b![locale]}
+                <input
+                  class="block opacity-0"
+                  class:is-correct={!!pageState.selectionMap[block.id] && pageState.selectionMap[block.id] === block.correct_answer}
+                  class:is-incorrect={!!pageState.selectionMap[block.id] && pageState.selectionMap[block.id] !== block.correct_answer}
+                  type="radio"
+                  id={`${block.type}_${block.id}_b`}
+                  name={`${block.type}_${block.id}_b`}
+                  value="b"
+                  disabled={!!pageState.selectionMap[block.id] && pageState.selectionMap[block.id] === 'a'}
+                  bind:group={pageState.selectionMap[block.id]}
+                />
+                {#if !!pageState.selectionMap[block.id] && pageState.selectionMap[block.id] === 'b'}
+                  <span class={`selection-block-badge badge badge-sm ${block.correct_answer === 'b' ? 'badge-success' : 'badge-error'}`}>
+                    {#if block.correct_answer === 'b'}
+                      {i18n[locale].answers.correct}
+                    {:else}
+                      {i18n[locale].answers.incorrect}
+                    {/if}
+                  </span>
+                {/if}
+              </label>
+            </form>
           {:else}
             <p><code class="jetbrains-mono">{block.type}</code></p>
           {/if}

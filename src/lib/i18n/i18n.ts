@@ -4,6 +4,10 @@ export default {
     academy: 'Academy',
     advertisement: 'Advertisement',
     aiVibeCheck: 'AI vibe check',
+    answers: {
+      correct: 'Correct',
+      incorrect: 'Incorrect'
+    },
     blog: 'Blog',
     brand: 'Brand',
     comingSoon: 'Coming soon',
@@ -62,7 +66,11 @@ export default {
     aboutUs: 'Tentang kami',
     academy: 'Akademi',
     advertisement: 'Iklan',
-    aiVibeCheck: 'Cek kecocokan dengan AI',
+    aiVibeCheck: 'Cek vibe AI',
+    answers: {
+      correct: 'Benar',
+      incorrect: 'Salah'
+    },
     blog: 'Blog',
     brand: 'Merek',
     comingSoon: 'Segera hadir',

@@ -6,8 +6,9 @@
   "imports": {
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*",
-    "#icons/*": "./src/lib/components/icons/*",
+    "#blocks/*": "./src/lib/components/blocks/*",
     "#fetchers": "./src/lib/fetchers/index.ts",
+    "#icons/*": "./src/lib/components/icons/*",
     "#utils": "./src/lib/utils/index.js"
   },
   "scripts": {

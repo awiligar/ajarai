@@ -133,6 +133,7 @@ declare global {
       text_a?: I18n
       text_b?: I18n
       blocks?: Block[]
+      answer: string
     }
     interface AiVibeCheckBlock extends BaseBlock {
       type: "ai_vibe_check"
