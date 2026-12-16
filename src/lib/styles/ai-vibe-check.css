@@ -1,0 +1,9 @@
+.response-block {
+  position: relative;
+}
+
+.response-block-label {
+  position: absolute;
+  top: -10px;
+  left: 18px;
+}

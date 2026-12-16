@@ -44,7 +44,11 @@ export default {
     platforms: 'Platforms',
     privacyPolicy: 'Privacy policy',
     projectStatus: 'Under development',
+    prompt: 'Prompt',
+    promptAttachment: 'Prompt attachment',
+    promptBy: 'Prompt by',
     requirements: 'Requirements',
+    runPrompt: 'Run prompt',
     services: 'services',
     termsOfService: 'Terms of service',
     topics: {
@@ -108,7 +112,11 @@ export default {
     platforms: 'Platform',
     privacyPolicy: 'Kebijakan privasi',
     projectStatus: 'Sedang dikembangkan',
+    prompt: 'Prompt',
+    promptAttachment: 'Lampiran prompt',
+    promptBy: 'Prompt dari',
     requirements: 'Persyaratan',
+    runPrompt: 'Jalankan prompt',
     services: 'Layanan',
     termsOfService: 'Ketentuan layanan',
     topics: {

@@ -1,4 +1,6 @@
+@import url('../lib/styles/ai-vibe-check.css');
 @import url('../lib/styles/fonts.css');
+@import url('../lib/styles/mascot.css');
 @import url('../lib/styles/selection.css');
 @import url('../lib/styles/shimmer.css');
 @import 'tailwindcss';

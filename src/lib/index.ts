@@ -85,7 +85,8 @@ const magicLink = publicEnv.magicLink,
   logout = publicEnv.logout,
   jobs = publicEnv.jobs,
   platforms = publicEnv.platforms,
-  academy = publicEnv.academy
+  academy = publicEnv.academy,
+  aiVibeChecks = publicEnv.aiVibeChecks
 
 export type ApiResponse<T> = App.ApiSuccess<T> | App.ApiError
 
@@ -138,5 +139,15 @@ export const getAcademyArticles = async (): Promise<ApiResponse<App.AcademyArtic
 
 export const getAcademyArticlesBySlug = async (slug: string): Promise<ApiResponse<App.AcademyArticle>> => {
   const res = await get(`${academy}?slug=${slug}`)
+  return res
+}
+
+export const resolveAiVibeCheck = async (locale: 'id-ID' | 'en-US', selection: 'random' | 'least_voted' | 'mixed'): Promise<ApiResponse<App.ResolvedAiVibeCheck>> => {
+  const res = await get(`${aiVibeChecks}/resolve?locale=${locale}&selection=${selection}`)
+  return res
+}
+
+export const getAiVibeCheck = async (id: string, locale: 'id-ID' | 'en-US'): Promise<ApiResponse<App.ResolvedAiVibeCheck>> => {
+  const res = await get(`${aiVibeChecks}/${id}?locale=${locale}`)
   return res
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { typedInView } from '#typed'
   import i18n from '#lib/i18n/i18n.ts'
 
   type Props = {
@@ -10,6 +11,8 @@
   let { selectionMap = $bindable(), block, locale }: Props = $props()
 
   let b = $derived(block as App.SelectionBlock)
+
+  const typed = (text: string) => typedInView({ strings: [text], typeSpeed: 2, loop: false })
 </script>
 
 <form class="selection-block grid gap-4 sm:grid-cols-2 sm:gap-2">
@@ -17,7 +20,7 @@
     <span class="selection-block-label badge border-base-300 badge-sm">
       {b.label_a![locale]}
     </span>
-    {b.text_a![locale]}
+    <span {@attach typed(b.text_a![locale])}></span>
     <input
       class="block opacity-0"
       class:is-correct={!!selectionMap[b.id] && selectionMap[b.id] === b.correct_answer}
@@ -43,7 +46,7 @@
     <span class="selection-block-label badge border-base-300 badge-sm">
       {b.label_b![locale]}
     </span>
-    {b.text_b![locale]}
+    <span {@attach typed(b.text_b![locale])}></span>
     <input
       class="block opacity-0"
       class:is-correct={!!selectionMap[b.id] && selectionMap[b.id] === b.correct_answer}

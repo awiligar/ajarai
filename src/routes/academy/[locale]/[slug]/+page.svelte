@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { compile } from 'mdsvex'
+  import { getImageSizeFromUrl } from '#utils'
+  import AiVibeCheck from '#blocks/AiVibeCheck.svelte'
   import Callout from '#blocks/Callout.svelte'
   import Heading from '#blocks/Heading.svelte'
   import NestedBlocks from '#blocks/NestedBlocks.svelte'
@@ -17,10 +19,12 @@
 
   const obj = $derived(data as any),
     locale = $derived(localeMap[obj.locale as string] as 'id-ID' | 'en-US'),
-    articles = $derived(obj.articles as App.AcademyArticle[])
+    articles = $derived(obj.articles as App.AcademyArticle[]),
+    size = $derived(getImageSizeFromUrl(articles[0].cover_url!))
 
   onMount(() => {
     pageState.buildSelectionMap(articles[0])
+    pageState.buildAiVibeChecksMap(locale, articles[0])
   })
 </script>
 
@@ -67,7 +71,7 @@
     <div class="hero-content pt-10 pb-20">
       <article class="prose">
         <figure class="overflow-hidden rounded-box">
-          <img src={articles[0].cover_url} alt={articles[0].title[locale]} />
+          <img src={articles[0].cover_url} alt={articles[0].title[locale]} width={size?.width} height={size?.height} />
         </figure>
         <h1 class="merriweather">{articles[0].title[locale]}</h1>
         {#each articles[0].blocks as block (block.id)}
@@ -85,6 +89,10 @@
             {/if}
           {:else if block.type === 'callout'}
             <Callout {locale} block={block as App.CalloutBlock} />
+          {:else if block.type === 'ai_vibe_check'}
+            {#if !!pageState.aiVibeChecksMap[block.id]}
+              <AiVibeCheck aiVibeCheck={pageState.aiVibeChecksMap[block.id]} />
+            {/if}
           {:else}
             <p><code class="jetbrains-mono">{block.type}</code></p>
           {/if}

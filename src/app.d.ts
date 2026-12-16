@@ -25,6 +25,10 @@ declare global {
       'en-US': string
       'id-ID': string
     }
+    interface Size {
+      width: number
+      height: number
+    }
     interface LegalSection {
       id: number
       title: I18n
@@ -138,6 +142,7 @@ declare global {
     interface AiVibeCheckBlock extends BaseBlock {
       type: "ai_vibe_check"
       selection?: string
+      check_id: ?string
     }
     interface UnknownBlock extends BaseBlock {
       type: string
@@ -174,6 +179,57 @@ declare global {
       youtube_id: string | null
       kind: string
       [extra: string]: unknown
+    }
+    interface AiVibeCheck {
+      id: string
+      slug: string
+      title: I18n
+      prompt: I18n
+      response_a: I18n
+      response_b: I18n
+      model_a: string
+      model_b: string
+      pseudonym_a: string
+      pseudonym_b: string
+      image_url: string | null
+      status: string
+      published_at: string | null
+      created_at: string
+      updated_at: string
+    }
+    interface Results {
+      total_votes: number
+      choices: {
+        a_much_more_human: number
+        a_more_human: number
+        a_slightly_more_human: number
+        no_difference: number
+        b_slightly_more_human: number
+        b_more_human: number
+        b_much_more_human: number
+      }
+      flags: {
+        a: {
+          does_not_sound_human: number
+          sounds_like_a_template: number
+          too_perfect: number
+          vague_or_generic: number
+        }
+        b: {
+          does_not_sound_human: number
+          sounds_like_a_template: number
+          too_perfect: number
+          vague_or_generic: number
+        }
+      }
+    }
+    interface ResolvedAiVibeCheck extends Omit<AiVibeCheck, 'title' | 'prompt' | 'response_a' | 'response_b'> {
+      locale: string
+      title: string
+      prompt: string
+      response_a: string
+      response_b: string
+      results: Results
     }
   }
 }

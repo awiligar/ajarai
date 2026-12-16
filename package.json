@@ -9,6 +9,7 @@
     "#blocks/*": "./src/lib/components/blocks/*",
     "#fetchers": "./src/lib/fetchers/index.ts",
     "#icons/*": "./src/lib/components/icons/*",
+    "#typed": "./src/lib/typed/index.ts",
     "#utils": "./src/lib/utils/index.js"
   },
   "scripts": {
@@ -50,6 +51,7 @@
     "svelte": "^5.57.3",
     "svelte-check": "^4.7.8",
     "tailwindcss": "^4.3.5",
+    "typed.js": "^3.0.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",
     "vite": "^8.3.8",

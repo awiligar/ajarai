@@ -169,3 +169,40 @@ export const kebabToCamel = (str: string): string => {
   //*** Replace hyphens and capitalize the following character.
   return str.replace(/-([a-z])/g, (_, char: string) => char.toUpperCase());
 }
+
+/**
+ * Extracts image dimensions (`width` and `height`) from a `_WIDTHxHEIGHT` suffix
+ * immediately before the file extension in a URL or path.
+ *
+ * Ignores query strings and hash fragments. Returns `undefined` if the URL is
+ * invalid, lacks a matching `_WIDTHxHEIGHT` suffix, or has non-positive dimensions.
+ *
+ * @param url - Full URL or relative path containing a `_WIDTHxHEIGHT` suffix (e.g., `photo_784x1168.webp`).
+ * @returns The parsed `App.Size` dimensions, or `undefined` if no valid size is found.
+ *
+ * @example
+ * ```ts
+ * const size = getImageSizeFromUrl(
+ *   '[https://site.com/hero_784x1168.webp](https://site.com/hero_784x1168.webp)'
+ * );
+ * // => { width: 784, height: 1168 }
+ * ```
+ */
+export const getImageSizeFromUrl = (url: string): App.Size | undefined => {
+  try {
+    const { pathname } = new URL(url, 'http://localhost')
+    const match = pathname.match(/_(\d+)x(\d+)\.[^./]+$/i)
+    if (!match) return undefined
+
+    const width = Number.parseInt(match[1], 10)
+    const height = Number.parseInt(match[2], 10)
+
+    if (!Number.isSafeInteger(width) || width <= 0 || !Number.isSafeInteger(height) || height <= 0) {
+      return undefined
+    }
+
+    return { width, height }
+  } catch {
+    return undefined
+  }
+}
