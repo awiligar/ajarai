@@ -127,7 +127,7 @@ declare global {
     }
     interface SelectionBlock extends BaseBlock {
       type: "selection"
-      correct_answer?: "A" | "B"
+      correct_answer?: "a" | "b"
       label_a?: I18n
       label_b?: I18n
       text_a?: I18n

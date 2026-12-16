@@ -6,7 +6,8 @@ export default {
     aiVibeCheck: 'AI vibe check',
     answers: {
       correct: 'Correct',
-      incorrect: 'Incorrect'
+      incorrect: 'Incorrect',
+      waiting: 'Waiting for answer...'
     },
     blog: 'Blog',
     brand: 'Brand',
@@ -69,7 +70,8 @@ export default {
     aiVibeCheck: 'Cek vibe AI',
     answers: {
       correct: 'Benar',
-      incorrect: 'Salah'
+      incorrect: 'Salah',
+      waiting: 'Menunggu jawaban...'
     },
     blog: 'Blog',
     brand: 'Merek',
