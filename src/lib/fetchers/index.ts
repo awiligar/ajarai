@@ -30,3 +30,8 @@ export const fetchAiVibeCheck = async (request: any): Promise<ApiResponse<App.Re
   const res = await fetcher('get-ai-vibe-check', request)
   return res as ApiResponse<App.ResolvedAiVibeCheck>
 }
+
+export const fetchVote = async (request: any): Promise<ApiResponse<App.VoteResponse>> => {
+  const res = await fetcher('vote', request)
+  return res as ApiResponse<App.VoteResponse>
+}

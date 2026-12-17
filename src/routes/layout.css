@@ -80,3 +80,7 @@
   --depth: 1;
   --noise: 0;
 }
+
+html {
+  scroll-padding-top: 5rem;
+}

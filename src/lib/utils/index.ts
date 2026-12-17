@@ -206,3 +206,16 @@ export const getImageSizeFromUrl = (url: string): App.Size | undefined => {
     return undefined
   }
 }
+
+export const scrollToId = (id: string) => {
+  document.getElementById(id)?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  })
+}
+
+export const snakeToCamel = (str: string): string => {
+  return str.replace(/_([a-z])/g, (_, letter: string) =>
+    letter.toUpperCase()
+  )
+}

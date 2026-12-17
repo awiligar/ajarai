@@ -4,6 +4,23 @@ export default {
     academy: 'Academy',
     advertisement: 'Advertisement',
     aiVibeCheck: 'AI vibe check',
+    aiVibeCheckChoices: {
+      aMoreHuman: 'A is more human',
+      aMuchMoreHuman: 'A is much more human',
+      aSlightlyMoreHuman: 'A is slightly more human',
+      bMoreHuman: 'B is more human',
+      bMuchMoreHuman: 'B is much more human',
+      bSlightlyMoreHuman: 'B is slightly more human',
+      noDifference: 'No difference'
+    },
+    aiVibeCheckFlags: {
+      doesNotSoundHuman: 'Does not sound human',
+      soundsLikeATemplate: 'Sounds like a template',
+      tooPerfect: 'Too perfect',
+      vagueOrGeneric: 'Vague or generic'
+    },
+    aiVibeCheckFlagTitle: 'Anything feel off?',
+    aiVibeCheckVoteTitle: 'Which answer sounds more human?',
     answers: {
       correct: 'Correct',
       incorrect: 'Incorrect',
@@ -40,6 +57,8 @@ export default {
       id: 'Indonesian'
     },
     legal: 'Legal',
+    modelLabel: '{pseudonym}\'s response',
+    optional: 'Optional',
     platform: 'Platforms',
     platforms: 'Platforms',
     privacyPolicy: 'Privacy policy',
@@ -50,6 +69,7 @@ export default {
     requirements: 'Requirements',
     runPrompt: 'Run prompt',
     services: 'services',
+    submit: 'Submit',
     termsOfService: 'Terms of service',
     topics: {
       coreSkills: 'Core skills',
@@ -65,13 +85,31 @@ export default {
       testYourself: 'Test yourself',
       testYourselfTagline: 'Practice for free.'
     },
-    verificationInstruction: 'Your sign-in link is being verified. Hang tight, we\'ll take you to your account shortly.'
+    verificationInstruction: 'Your sign-in link is being verified. Hang tight, we\'ll take you to your account shortly.',
+    you: 'You'
   },
   'id-ID': {
     aboutUs: 'Tentang kami',
     academy: 'Akademi',
     advertisement: 'Iklan',
     aiVibeCheck: 'Cek vibe AI',
+    aiVibeCheckChoices: {
+      aMoreHuman: 'A lebih manusiawi',
+      aMuchMoreHuman: 'A jauh lebih manusiawi',
+      aSlightlyMoreHuman: 'A sedikit lebih manusiawi',
+      bMoreHuman: 'B lebih manusiawi',
+      bMuchMoreHuman: 'B jauh lebih manusiawi',
+      bSlightlyMoreHuman: 'B sedikit lebih manusiawi',
+      noDifference: 'Tidak ada perbedaan'
+    },
+    aiVibeCheckFlags: {
+      doesNotSoundHuman: 'Tidak terdengar seperti manusia',
+      soundsLikeATemplate: 'Terdengar seperti template',
+      tooPerfect: 'Terlalu sempurna',
+      vagueOrGeneric: 'Terlalu samar atau generik'
+    },
+    aiVibeCheckFlagTitle: 'Ada yang terasa ganjil?',
+    aiVibeCheckVoteTitle: 'Jawaban mana yang terdengar lebih manusiawi?',
     answers: {
       correct: 'Benar',
       incorrect: 'Salah',
@@ -108,6 +146,8 @@ export default {
       id: 'Indonesia'
     },
     legal: 'Informasi hukum',
+    modelLabel: 'Respon {pseudonym}',
+    optional: 'Opsional',
     platform: 'Platform',
     platforms: 'Platform',
     privacyPolicy: 'Kebijakan privasi',
@@ -118,6 +158,7 @@ export default {
     requirements: 'Persyaratan',
     runPrompt: 'Jalankan prompt',
     services: 'Layanan',
+    submit: 'Kirim',
     termsOfService: 'Ketentuan layanan',
     topics: {
       coreSkills: 'Keterampilan inti',
@@ -133,6 +174,7 @@ export default {
       testYourself: 'Uji kemampuanmu',
       testYourselfTagline: 'Berlatih secara gratis.'
     },
-    verificationInstruction: 'Tautan masuk Anda sedang diverifikasi. Harap tunggu sebentar, kami akan segera mengarahkan Anda ke akun Anda.'
+    verificationInstruction: 'Tautan masuk Anda sedang diverifikasi. Harap tunggu sebentar, kami akan segera mengarahkan Anda ke akun Anda.',
+    you: 'Kamu'
   }
 }

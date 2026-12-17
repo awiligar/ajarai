@@ -1,12 +1,17 @@
 <script lang="ts">
   import './layout.css'
-  import favicon from '#lib/assets/favicon.svg'
-  import type { LayoutProps } from './$types'
-  import Footer from '#lib/components/Footer.svelte'
-  import { i18n, shared } from '#lib/shared.svelte.ts'
+
   import { onMount } from 'svelte'
-  import { HomePageState } from './state.svelte'
+
+  import favicon from '#lib/assets/favicon.svg'
+  import Footer from '#lib/components/Footer.svelte'
   import NavBar from '#lib/components/NavBar.svelte'
+  import Toasts from '#lib/components/Toasts.svelte'
+  import { i18n, shared } from '#lib/shared.svelte.ts'
+
+  import { HomePageState } from './state.svelte'
+
+  import type { LayoutProps } from './$types'
 
   let { children }: LayoutProps = $props(),
     pageState = new HomePageState()
@@ -22,6 +27,7 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
+<Toasts />
 <header class="grid justify-center">
   <aside class="shimmer"><span class="badge badge-soft badge-xs">{i18n('projectStatus')}</span></aside>
 </header>

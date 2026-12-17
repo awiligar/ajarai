@@ -1,6 +1,7 @@
 import { createSubscriber } from 'svelte/reactivity'
-import { getEntry } from './i18n'
+import { getEntry, format, type Params } from './i18n'
 import t9n from './i18n/i18n'
+import { generateId } from './utils'
 
 type SharedState = {
   locale: 'id-ID' | 'en-US'
@@ -37,14 +38,17 @@ class Clock {
 
 export const clock = new Clock()
 
-const localized = $derived.by(() => {
-  return t9n[shared.locale as keyof typeof i18n]
+export const i18n = (path: string, params?: Params): string => {
+  const dictionary = t9n[shared.locale as keyof typeof t9n]
+  return format(getEntry(path, dictionary), shared.locale, params) ?? path
+}
+
+export const toaster = $state({
+  toasts: [] as App.Toast[]
 })
 
-const getI18n = $derived.by(() => {
-  return <Path extends string>(path: Path) => getEntry(path, localized)
-})
-
-export const i18n = <Path extends string>(path: Path) => {
-  return getI18n(path)
+export const addToast = ({ message = '', duration = 10000 }) => {
+  const id = generateId()
+  toaster.toasts.push({ id, message, duration, })
+  return id
 }
