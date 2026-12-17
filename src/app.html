@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="en" data-theme="light">
   <head>
 	  <meta charset="utf-8" />
 	  <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,37 +10,37 @@
 	  <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap" rel="stylesheet" />
-<script>
-  (function () {
-    const COLORS = { light: "#faf9f5", dark: "#181818" };
-    try {
-      const saved = localStorage.getItem("theme");
-      const theme =
-        saved === "light" || saved === "dark"
-          ? saved
-          : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", theme);
-      document.querySelector('meta[name="theme-color"]').setAttribute("content", COLORS[theme]);
-    } catch (e) {}
-  })();
-  (function () {
-    function toLocale(tag) {
-      try {
-        const l = new Intl.Locale(tag);
-        const region = l.region || l.maximize().region;
-        return region ? l.language + "-" + region : l.language;
-      } catch (e) {
-        return null;
-      }
-    }
-    let saved = null;
-    try { saved = localStorage.getItem("lang"); } catch (e) {}
-    const system = (navigator.languages && navigator.languages[0]) || navigator.language;
-    const locale = toLocale(saved) || toLocale(system) || "id-ID";
-    try { localStorage.setItem("lang", locale); } catch (e) {}
-    document.documentElement.lang = locale.split("-")[0];
-  })();
-</script>
+    <script>
+      (function () {
+        const COLORS = { light: "#faf9f5", dark: "#181818" };
+        try {
+          const saved = localStorage.getItem("theme");
+          const theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", COLORS[theme]);
+        } catch (e) {}
+      })();
+      (function () {
+        function toLocale(tag) {
+          try {
+            const l = new Intl.Locale(tag);
+            const region = l.region || l.maximize().region;
+            return region ? l.language + "-" + region : l.language;
+          } catch (e) {
+            return null;
+          }
+        }
+        let saved = null;
+        try { saved = localStorage.getItem("lang"); } catch (e) {}
+        const system = (navigator.languages && navigator.languages[0]) || navigator.language;
+        const locale = toLocale(saved) || toLocale(system) || "id-ID";
+        try { localStorage.setItem("lang", locale); } catch (e) {}
+        document.documentElement.lang = locale.split("-")[0];
+      })();
+    </script>
 	  %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
