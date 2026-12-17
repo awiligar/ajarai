@@ -44,7 +44,7 @@
 
     return [
       { key: 'a', label: aiVibeCheck.pseudonym_a, ...color(a, b), align: 'text-left' },
-      { key: 'no_difference', label: 'No difference', bar: 'bg-base-content/30', text: 'text-base-content/70', align: 'text-center' },
+      { key: 'no_difference', label: i18n('aiVibeCheckChoices.noDifference'), bar: 'bg-base-content/30', text: 'text-base-content/70', align: 'text-center' },
       { key: 'b', label: aiVibeCheck.pseudonym_b, ...color(b, a), align: 'text-right' }
     ]
   })

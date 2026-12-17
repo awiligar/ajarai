@@ -31,6 +31,10 @@ export default {
     comingSoon: 'Coming soon',
     company: 'Company',
     contact: 'Contact',
+    flashcardSection: {
+      heading: 'Flashcards',
+      tagline: 'Practice recall with quick flashcards.'
+    },
     formMagicLink: {
       checkInbox: 'Check your inbox',
       clickInstruction: 'We\'ve sent a sign-in link to your email. Click the link to securely access your account.',
@@ -120,6 +124,10 @@ export default {
     comingSoon: 'Segera hadir',
     company: 'Perusahaan',
     contact: 'Kontak',
+    flashcardSection: {
+      heading: 'Flashcard',
+      tagline: 'Latih ingatanmu dengan flashcard singkat.'
+    },
     formMagicLink: {
       checkInbox: 'Periksa kotak masuk Anda',
       clickInstruction: 'Kami telah mengirimkan tautan masuk ke email Anda. Klik tautan tersebut untuk mengakses akun Anda dengan aman.',

@@ -269,6 +269,12 @@ declare global {
         }
       }
     }
+    interface Flashcard {
+      id: string
+      front: I18n
+      back: I18n
+      flipped?: boolean
+    }
   }
 }
 

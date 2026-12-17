@@ -4,6 +4,7 @@
   import { getImageSizeFromUrl } from '#utils'
   import AiVibeCheck from '#blocks/AiVibeCheck.svelte'
   import Callout from '#blocks/Callout.svelte'
+  import Flashcards from '#blocks/Flashcards.svelte'
   import Heading from '#blocks/Heading.svelte'
   import NestedBlocks from '#blocks/NestedBlocks.svelte'
   import Selection from '#blocks/Selection.svelte'
@@ -25,6 +26,7 @@
   onMount(() => {
     pageState.buildSelectionMap(articles[0])
     pageState.buildAiVibeChecksMap(locale, articles[0])
+    pageState.buildFlashcardsMap(articles[0])
   })
 </script>
 
@@ -93,6 +95,8 @@
             {#if !!pageState.aiVibeChecksMap[block.id]}
               <AiVibeCheck aiVibeCheck={pageState.aiVibeChecksMap[block.id]} />
             {/if}
+          {:else if block.type === 'flashcards'}
+            <Flashcards {locale} bind:flashcards={pageState.flashcardsMap[block.id]} />
           {:else}
             <p><code class="jetbrains-mono">{block.type}</code></p>
           {/if}

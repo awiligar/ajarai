@@ -1,12 +1,17 @@
 <script lang="ts">
-  import { i18n } from '#lib/shared.svelte.ts'
+  import PlayingCard from '#lib/components/PlayingCard.svelte'
 </script>
 
 <main>
   <section class="hero min-h-[calc(100vh-88px)]">
     <div class="hero-content">
       <div class="max-w-md">
-        <h1 class="merriweather text-5xl font-bold">{i18n('aboutUs')}</h1>
+        <div class="grid grid-cols-2 gap-2">
+          <PlayingCard />
+          <PlayingCard />
+          <PlayingCard />
+          <PlayingCard />
+        </div>
       </div>
     </div>
   </section>
