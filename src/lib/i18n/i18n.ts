@@ -31,6 +31,20 @@ export default {
     comingSoon: 'Coming soon',
     company: 'Company',
     contact: 'Contact',
+    errorPage: {
+      backToHome: 'Back to home',
+      errorStatus: 'Error {status}',
+      pageNotFound: 'This page doesn’t exist',
+      pageNotFoundDescription: 'Check the address, or head back home.',
+      pingAgain: 'Ping it again',
+      retryDescription: 'Give it about a minute, then try again.',
+      serverNapping: 'Our server is napping',
+      serverNappingDescription: 'It dozes off when no one’s around. You can wake it.',
+      somethingWentWrong: 'Something went wrong',
+      tryAgain: 'Try again',
+      wakeServer: 'Wake the server',
+      wakingUp: 'Waking up'
+    },
     explanation: 'Explanation',
     flashcardSection: {
       heading: 'Flashcards',
@@ -129,6 +143,20 @@ export default {
     comingSoon: 'Segera hadir',
     company: 'Perusahaan',
     contact: 'Kontak',
+    errorPage: {
+      backToHome: 'Kembali ke beranda',
+      errorStatus: 'Terjadi kesalahan {status}',
+      pageNotFound: 'Halaman ini nggak ditemukan',
+      pageNotFoundDescription: 'Coba periksa alamat halaman, atau kembali ke halaman utama.',
+      pingAgain: 'Coba hubungi lagi',
+      retryDescription: 'Tunggu sekitar satu menit, lalu coba lagi, ya.',
+      serverNapping: 'Server kami sedang istirahat',
+      serverNappingDescription: 'Server ini kadang beristirahat saat sedang sepi. Yuk, bangunkan lagi!',
+      somethingWentWrong: 'Sepertinya ada kendala',
+      tryAgain: 'Coba lagi',
+      wakeServer: 'Bangunkan server',
+      wakingUp: 'Sedang bangun'
+    },
     explanation: 'Penjelasan',
     flashcardSection: {
       heading: 'Flashcard',

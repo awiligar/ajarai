@@ -11,7 +11,7 @@
 </script>
 
 <hr />
-<form class="card border-1 border-base-300 bg-base-100">
+<form class="dot-pattern card border-1 border-base-300 bg-base-100">
   <fieldset class="card-body">
     <h4 class="merriweather card-title">{block.question[locale]}</h4>
     <fieldset class="grid justify-stretch gap-2">
@@ -33,7 +33,7 @@
         <span>{i18n('quizSection.incorrect', { answer: block.correctAnswer!.toLocaleUpperCase() })}</span>
       </div>
     {/if}
-    <div class="collapse border border-base-300" class:collapse-arrow={!!answer}>
+    <div class="collapse border border-base-300 bg-base-200" class:collapse-arrow={!!answer}>
       {#if !!answer}
         <input type="radio" name="accordion-1" />
         <div class="merriweather collapse-title font-semibold">{i18n('explanation')}</div>

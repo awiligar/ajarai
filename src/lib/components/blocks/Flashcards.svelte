@@ -10,7 +10,7 @@
   let { locale, flashcards = $bindable() }: Props = $props()
 </script>
 
-<section class="card w-full bg-base-300">
+<section class="dot-pattern card w-full bg-base-300">
   {#if !!flashcards && flashcards.length}
     <div class="card-body">
       <h4 class="merriweather card-title">{i18n[locale].flashcardSection.heading}</h4>
