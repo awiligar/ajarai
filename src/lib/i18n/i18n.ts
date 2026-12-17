@@ -31,6 +31,7 @@ export default {
     comingSoon: 'Coming soon',
     company: 'Company',
     contact: 'Contact',
+    explanation: 'Explanation',
     flashcardSection: {
       heading: 'Flashcards',
       tagline: 'Practice recall with quick flashcards.'
@@ -70,6 +71,10 @@ export default {
     prompt: 'Prompt',
     promptAttachment: 'Prompt attachment',
     promptBy: 'Prompt by',
+    quizSection: {
+      correct: 'Correct',
+      incorrect: 'Incorrect. Correct answer is {answer}'
+    },
     requirements: 'Requirements',
     runPrompt: 'Run prompt',
     services: 'services',
@@ -104,7 +109,7 @@ export default {
       bMoreHuman: 'B lebih manusiawi',
       bMuchMoreHuman: 'B jauh lebih manusiawi',
       bSlightlyMoreHuman: 'B sedikit lebih manusiawi',
-      noDifference: 'Tidak ada perbedaan'
+      noDifference: 'Sama saja'
     },
     aiVibeCheckFlags: {
       doesNotSoundHuman: 'Tidak terdengar seperti manusia',
@@ -124,6 +129,7 @@ export default {
     comingSoon: 'Segera hadir',
     company: 'Perusahaan',
     contact: 'Kontak',
+    explanation: 'Penjelasan',
     flashcardSection: {
       heading: 'Flashcard',
       tagline: 'Latih ingatanmu dengan flashcard singkat.'
@@ -163,6 +169,10 @@ export default {
     prompt: 'Prompt',
     promptAttachment: 'Lampiran prompt',
     promptBy: 'Prompt dari',
+    quizSection: {
+      correct: 'Benar',
+      incorrect: 'Salah. Jawaban yang benar adalah {answer}'
+    },
     requirements: 'Persyaratan',
     runPrompt: 'Jalankan prompt',
     services: 'Layanan',

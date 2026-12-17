@@ -11,8 +11,9 @@ type SharedState = {
   platforms: App.Platform[]
   academy: App.AcademyArticle[]
 }
+
 export const shared = $state<SharedState>({
-  locale: 'id-ID',
+  locale: 'en-US',
   pending: true,
   user: { id: '', email: '' },
   jobs: [],

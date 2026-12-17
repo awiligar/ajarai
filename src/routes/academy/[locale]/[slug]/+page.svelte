@@ -7,6 +7,7 @@
   import Flashcards from '#blocks/Flashcards.svelte'
   import Heading from '#blocks/Heading.svelte'
   import NestedBlocks from '#blocks/NestedBlocks.svelte'
+  import Quiz from '#blocks/Quiz.svelte'
   import Selection from '#blocks/Selection.svelte'
   import Sanitized from '#lib/components/Sanitized.svelte'
   import i18n from '#lib/i18n/i18n.ts'
@@ -97,6 +98,8 @@
             {/if}
           {:else if block.type === 'flashcards'}
             <Flashcards {locale} bind:flashcards={pageState.flashcardsMap[block.id]} />
+          {:else if block.type === 'quiz'}
+            <Quiz block={block as App.QuizBlock} {locale} bind:answer={pageState.answersMap[block.id]} />
           {:else}
             <p><code class="jetbrains-mono">{block.type}</code></p>
           {/if}

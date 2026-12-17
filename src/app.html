@@ -36,7 +36,7 @@
         let saved = null;
         try { saved = localStorage.getItem("lang"); } catch (e) {}
         const system = (navigator.languages && navigator.languages[0]) || navigator.language;
-        const locale = toLocale(saved) || toLocale(system) || "id-ID";
+        const locale = toLocale(saved) || toLocale(system) || "en-US";
         try { localStorage.setItem("lang", locale); } catch (e) {}
         document.documentElement.lang = locale.split("-")[0];
       })();

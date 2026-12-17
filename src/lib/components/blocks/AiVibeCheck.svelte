@@ -159,8 +159,8 @@
         <fieldset class="fieldset flex flex-wrap gap-1 rounded-box border border-base-300 bg-base-200 p-4">
           <legend class="fieldset-legend">{aiVibeCheck.pseudonym_a}</legend>
           {#each flags as flag}
-            <label for={`${flag}_a`} class="btn btn-sm">
-              <input id={`${flag}_a`} name={`${flag}_a`} class="radio radio-xs radio-secondary" type="radio" aria-label={flag} value={flag} bind:group={flagA} />
+            <label for={`${flag}_a`} class="btn btn-xs sm:btn-sm" class:btn-secondary={flagA === flag}>
+              <input id={`${flag}_a`} name={`${flag}_a`} class="hidden" type="radio" aria-label={flag} value={flag} bind:group={flagA} />
               <span>{i18n(`aiVibeCheckFlags.${snakeToCamel(flag)}`)}</span>
             </label>
           {/each}
@@ -168,8 +168,8 @@
         <fieldset class="fieldset flex flex-wrap gap-1 rounded-box border border-base-300 bg-base-200 p-4">
           <legend class="fieldset-legend">{aiVibeCheck.pseudonym_b}</legend>
           {#each flags as flag}
-            <label for={`${flag}_b`} class="btn btn-sm">
-              <input id={`${flag}_b`} name={`${flag}_b`} class="radio radio-xs radio-secondary" type="radio" aria-label={flag} value={flag} bind:group={flagB} />
+            <label for={`${flag}_b`} class="btn btn-xs sm:btn-sm" class:btn-secondary={flagB === flag}>
+              <input id={`${flag}_b`} name={`${flag}_b`} class="hidden" type="radio" aria-label={flag} value={flag} bind:group={flagB} />
               <span>{i18n(`aiVibeCheckFlags.${snakeToCamel(flag)}`)}</span>
             </label>
           {/each}
