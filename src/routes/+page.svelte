@@ -59,7 +59,7 @@
 </svelte:head>
 
 <main>
-  <secton class="hero bg-base-200">
+  <secton class="hero">
     <div class="hero-content max-w-xl md:max-w-3xl">
       <div class="prose prose-sm text-center sm:prose-base sm:p-10">
         <h1 class="merriweather">{i18n('home.hero.heading')}</h1>
@@ -71,7 +71,7 @@
       </div>
     </div>
   </secton>
-  <secton class="hero bg-base-200">
+  <secton class="hero">
     <div class="hero-content w-full max-w-4xl pb-20">
       <div class="prose prose-sm w-full max-w-full sm:prose-base" {@attach pageState.trackheroContentWidth}>
         <h2 class="merriweather">{i18n('academy')}</h2>
@@ -79,9 +79,10 @@
           <strong>{`${i18n(`topics.${academyPageState.topics[0].heading}`)}:`}</strong>
           <span>{i18n(`topics.${academyPageState.topics[0].tagline}`)}</span>
         </p>
-        <ul class="not-prose flex flex-wrap" {@attach masonry(pageState.options)}>
+        <ul class="not-prose mx-[-4px] flex flex-wrap" {@attach masonry(pageState.options)}>
           {#each foundations as article (article.id)}
-            <li class="p-1" style={`width: ${pageState.colWidth}px;`}>
+            {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
+            <li class="p-1" style:width>
               <AcademyCard {article} locale={shared.locale} />
             </li>
           {/each}
@@ -89,15 +90,16 @@
       </div>
     </div>
   </secton>
-  <secton class="hero bg-base-200">
+  <secton class="hero">
     <div class="hero-content w-full max-w-4xl pb-20">
       <div class="prose prose-sm w-full max-w-full sm:prose-base">
         <h2 class="merriweather">{i18n('jobs')}</h2>
         <p>{i18n('jobsTagline')}</p>
-        <ul class="not-prose flex flex-wrap" {@attach masonry(pageState.options)}>
+        <ul class="not-prose mx-[-4px] flex flex-wrap" {@attach masonry(pageState.options)}>
           {#each jobs as job (job.id)}
             {@const platform = platforms.filter((v) => v.id === job.platform_id)[0]}
-            <li class="p-1" style={`width: ${pageState.colWidth}px;`}>
+            {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
+            <li class="p-1" style:width>
               <JobCard {platform} {job} locale={shared.locale} />
             </li>
           {/each}
@@ -105,14 +107,15 @@
       </div>
     </div>
   </secton>
-  <secton class="hero bg-base-200">
+  <secton class="hero">
     <div class="hero-content w-full max-w-4xl pb-20">
       <div class="prose prose-sm w-full max-w-full sm:prose-base">
         <h2 class="merriweather">{i18n('platforms')}</h2>
         <p>{i18n('platformsTagline')}</p>
-        <ul class="not-prose w-full" {@attach masonry(pageState.options)}>
+        <ul class="not-prose mx-[-4px] w-full" {@attach masonry(pageState.options)}>
           {#each platforms as platform (platform.id)}
-            <li class="p-1" style={`width: ${pageState.colWidth}px;`}>
+            {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
+            <li class="p-1" style:width>
               <PlatformCard {platform} />
             </li>
           {/each}

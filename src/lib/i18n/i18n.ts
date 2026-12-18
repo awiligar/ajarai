@@ -21,11 +21,11 @@ export default {
     },
     aiVibeCheckFlagTitle: 'Anything feel off?',
     aiVibeCheckResults: {
+      flagTitle: 'What people flagged in {pseudonym}\'s response',
       likeYou: '{percent}% picked {pseudonym} just like you',
       needMoreReviews: 'We need more reviews',
       pickThisTime: '{percent}% picked {pseudonym} this time',
-      sum: '{sum} responses, no right or wrong answers',
-      flagTitle: 'What people flagged in {pseudonym}\'s response'
+      sum: '{sum} responses, no right or wrong answers'
     },
     aiVibeCheckVoteTitle: 'Which answer sounds more human?',
     answers: {
@@ -56,7 +56,7 @@ export default {
     flashcardSection: {
       count: '{count} cards flipped',
       heading: 'Flashcards',
-      tagline: 'Practice recall with quick flashcards.',
+      tagline: 'Practice recall with quick flashcards.'
     },
     formMagicLink: {
       checkInbox: 'Check your inbox',
@@ -143,11 +143,11 @@ export default {
     },
     aiVibeCheckFlagTitle: 'Ada yang terasa ganjil?',
     aiVibeCheckResults: {
+      flagTitle: 'Hal yang ditandai orang dari jawaban {pseudonym}',
       likeYou: '{percent}% memilih {pseudonym}, sama seperti kamu',
       needMoreReviews: 'Kami butuh lebih banyak ulasan',
       pickThisTime: '{percent}% memilih {pseudonym} kali ini',
-      sum: '{sum} jawaban, nggak ada jawaban benar atau salah',
-      flagTitle: 'Hal yang ditandai orang dari jawaban {pseudonym}'
+      sum: '{sum} jawaban, nggak ada jawaban benar atau salah'
     },
     aiVibeCheckVoteTitle: 'Jawaban mana yang terdengar lebih manusiawi?',
     answers: {
@@ -162,17 +162,17 @@ export default {
     contact: 'Kontak',
     errorPage: {
       backToHome: 'Kembali ke beranda',
-      errorStatus: 'Terjadi kesalahan {status}',
-      pageNotFound: 'Halaman ini nggak ditemukan',
-      pageNotFoundDescription: 'Coba periksa alamat halaman, atau kembali ke halaman utama.',
-      pingAgain: 'Coba hubungi lagi',
+      errorStatus: 'Ups, terjadi kesalahan {status}',
+      pageNotFound: 'Ups, halaman ini nggak ada',
+      pageNotFoundDescription: 'Coba periksa lagi alamatnya, atau kembali ke beranda.',
+      pingAgain: 'Coba ketuk lagi',
       retryDescription: 'Tunggu sekitar satu menit, lalu coba lagi, ya.',
-      serverNapping: 'Server kami sedang istirahat',
-      serverNappingDescription: 'Server ini kadang beristirahat saat sedang sepi. Yuk, bangunkan lagi!',
-      somethingWentWrong: 'Sepertinya ada kendala',
+      serverNapping: 'Sepertinya server kami ketiduran',
+      serverNappingDescription: 'Kadang server ikut terlelap kalau sedang sepi. Boleh bantu bangunkan?',
+      somethingWentWrong: 'Yah, sepertinya ada yang kurang beres',
       tryAgain: 'Coba lagi',
       wakeServer: 'Bangunkan server',
-      wakingUp: 'Sedang bangun'
+      wakingUp: 'Sedang dibangunkan'
     },
     explanation: 'Penjelasan',
     flashcardSection: {

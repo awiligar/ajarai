@@ -35,22 +35,22 @@
           <p>{detail}</p>
         </div>
         {#if !asleep}
-          <a class="btn btn-sm" href="/">{i18n('errorPage.backToHome')}</a>
+          <a class="not-prose btn btn-sm" href="/">{i18n('errorPage.backToHome')}</a>
         {:else if !waking}
           <button class="btn btn-sm" onclick={() => location.reload()}>
             <span>{i18n('errorPage.tryAgain')}</span>
           </button>
-          <a class="btn btn-sm" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer" onclick={() => (waking = true)}>
+          <a class="not-prose btn btn-sm" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer" onclick={() => (waking = true)}>
             <span>{i18n('errorPage.wakeServer')}</span>
             <ExternalLink class="h-4 w-4" />
           </a>
         {:else}
-          <button class="btn btn-sm" onclick={() => location.reload()}>
+          <button class="not-prose btn btn-sm" onclick={() => location.reload()}>
             <span>{i18n('errorPage.tryAgain')}</span>
           </button>
-          <a class="btn btn-sm" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer">
-            <ExternalLink class="h-4 w-4" />
+          <a class="not-prose btn btn-sm" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer">
             <span>{i18n('errorPage.pingAgain')}</span>
+            <ExternalLink class="h-4 w-4" />
           </a>
         {/if}
         <p class="text-xs">{i18n('errorPage.errorStatus', { status: page.status })}</p>
