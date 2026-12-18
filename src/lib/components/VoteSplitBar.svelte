@@ -42,7 +42,7 @@
   const sides = $derived.by(() => {
     const [a, , b] = counts
 
-    const color = (own: number, other: number) => (own > other ? { bar: 'bg-secondary', text: 'text-secondary' } : { bar: 'bg-neutral', text: 'text-neutral' })
+    const color = (own: number, other: number) => (own > other ? { bar: 'bg-secondary', text: 'text-secondary' } : { bar: 'bg-accent', text: 'text-accent' })
 
     return [
       { key: 'a', label: pseudonym_a, ...color(a, b), align: 'text-left' },

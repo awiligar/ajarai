@@ -58,7 +58,7 @@
     const dominant = aSum > bSum ? 'a' : 'b'
     const dominantPseudonym = dominant === 'a' ? aiVibeCheck.pseudonym_a : aiVibeCheck.pseudonym_b
     const dominantPercent = dominant === 'a' ? Math.round((aSum / results.total_votes) * 100) : Math.round((bSum / results.total_votes) * 100)
-    if (chosen === dominant) {
+    if (chosen[0] === dominant) {
       return i18n('aiVibeCheckResults.likeYou', { percent: dominantPercent, pseudonym: dominantPseudonym })
     } else {
       return i18n('aiVibeCheckResults.pickThisTime', { percent: dominantPercent, pseudonym: dominantPseudonym })
@@ -176,10 +176,10 @@
     {#if voted}
       <div class="card-body">
         <h4 class="merriweather card-title">
-          {getVoteTitle(aiVibeCheck.results, chosen)}
+          {getVoteTitle(newResults!, chosen)}
         </h4>
         <VoteSplitBar pseudonym_a={aiVibeCheck.pseudonym_a} pseudonym_b={aiVibeCheck.pseudonym_b} bind:newResults={newResults!} vote={chosen as Choice} />
-        <p>{i18n('aiVibeCheckResults.sum', { sum: aiVibeCheck.results.total_votes })}</p>
+        <p>{i18n('aiVibeCheckResults.sum', { sum: newResults!.total_votes })}</p>
         {#if Object.keys(flagsAMap).length > 0}
           <div class="alert">
             <div>
