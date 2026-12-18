@@ -3,6 +3,7 @@
 @import url('../lib/styles/mascot.css');
 @import url('../lib/styles/patterns.css');
 @import url('../lib/styles/playing-card.css');
+@import url('../lib/styles/quote.css');
 @import url('../lib/styles/selection.css');
 @import url('../lib/styles/shimmer.css');
 @import 'tailwindcss';

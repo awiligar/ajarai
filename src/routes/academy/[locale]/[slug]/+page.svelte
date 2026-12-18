@@ -94,7 +94,7 @@
             <Callout {locale} block={block as App.CalloutBlock} />
           {:else if block.type === 'ai_vibe_check'}
             {#if !!pageState.aiVibeChecksMap[block.id]}
-              <AiVibeCheck aiVibeCheck={pageState.aiVibeChecksMap[block.id]} />
+              <AiVibeCheck bind:aiVibeCheck={pageState.aiVibeChecksMap[block.id]} />
             {/if}
           {:else if block.type === 'flashcards'}
             <Flashcards {locale} bind:flashcards={pageState.flashcardsMap[block.id]} />

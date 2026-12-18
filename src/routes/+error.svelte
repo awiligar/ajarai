@@ -48,7 +48,7 @@
           <button class="btn btn-sm" onclick={() => location.reload()}>
             <span>{i18n('errorPage.tryAgain')}</span>
           </button>
-          <a class="link text-sm link-hover" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-sm" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer">
             <ExternalLink class="h-4 w-4" />
             <span>{i18n('errorPage.pingAgain')}</span>
           </a>

@@ -152,7 +152,7 @@ export const getAiVibeCheck = async (id: string, locale: 'id-ID' | 'en-US'): Pro
   return res
 }
 
-export const vote = async (vote: App.Vote): Promise<ApiResponse<App.VoteResponse>> => {
+export const vote = async (vote: App.Vote): Promise<ApiResponse<App.Results>> => {
   const { id, ...data } = vote
   const res = await post(`${aiVibeChecks}/${id}/votes`, data)
   return res

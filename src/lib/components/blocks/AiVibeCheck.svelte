@@ -14,7 +14,7 @@
     aiVibeCheck: App.ResolvedAiVibeCheck
   }
 
-  let { aiVibeCheck }: Props = $props()
+  let { aiVibeCheck = $bindable() }: Props = $props()
 
   const size = $derived(getImageSizeFromUrl(aiVibeCheck.image_url!))
 
@@ -27,6 +27,9 @@
   let flagA = $state('')
   let flagB = $state('')
   let voted = $state(false)
+  let newResults = $state<App.Results>()
+  let flagsAMap = $state<Record<string, number>>({})
+  let flagsBMap = $state<Record<string, number>>({})
 
   const typed = (text: string) => typedInView({ strings: [text], typeSpeed: 2, loop: false })
 
@@ -48,6 +51,36 @@
     }
   }
 
+  const getVoteTitle = (results: App.Results, chosen: string): string => {
+    if (results.total_votes < 4) return i18n('aiVibeCheckResults.needMoreReviews')
+    const aSum = results.choices.a_much_more_human + results.choices.a_more_human + results.choices.a_slightly_more_human
+    const bSum = results.choices.b_much_more_human + results.choices.b_more_human + results.choices.b_slightly_more_human
+    const dominant = aSum > bSum ? 'a' : 'b'
+    const dominantPseudonym = dominant === 'a' ? aiVibeCheck.pseudonym_a : aiVibeCheck.pseudonym_b
+    const dominantPercent = dominant === 'a' ? Math.round((aSum / results.total_votes) * 100) : Math.round((bSum / results.total_votes) * 100)
+    if (chosen === dominant) {
+      return i18n('aiVibeCheckResults.likeYou', { percent: dominantPercent, pseudonym: dominantPseudonym })
+    } else {
+      return i18n('aiVibeCheckResults.pickThisTime', { percent: dominantPercent, pseudonym: dominantPseudonym })
+    }
+  }
+
+  const getFlags = (side: 'a' | 'b', results: App.Results): Record<string, number> => {
+    let flag: Record<string, number> = {}
+    if (side === 'a') {
+      if (results.flags.a.does_not_sound_human > 0) flag['does_not_sound_human'] = results.flags.a.does_not_sound_human
+      if (results.flags.a.sounds_like_a_template > 0) flag['sounds_like_a_template'] = results.flags.a.sounds_like_a_template
+      if (results.flags.a.vague_or_generic > 0) flag['vague_or_generic'] = results.flags.a.vague_or_generic
+      if (results.flags.a.too_perfect > 0) flag['too_perfect'] = results.flags.a.too_perfect
+    } else {
+      if (results.flags.b.does_not_sound_human > 0) flag['does_not_sound_human'] = results.flags.b.does_not_sound_human
+      if (results.flags.b.sounds_like_a_template > 0) flag['sounds_like_a_template'] = results.flags.b.sounds_like_a_template
+      if (results.flags.b.vague_or_generic > 0) flag['vague_or_generic'] = results.flags.b.vague_or_generic
+      if (results.flags.b.too_perfect > 0) flag['too_perfect'] = results.flags.b.too_perfect
+    }
+    return flag
+  }
+
   const onSubmit = async () => {
     pending = true
     const el = document.getElementById('ai_vibe_check_vote')
@@ -63,7 +96,9 @@
         addToast({ message: res.error })
         return
       }
-
+      newResults = res.data!
+      flagsAMap = getFlags('a', newResults)
+      flagsBMap = getFlags('b', newResults)
       addToast({ message: res.message })
     } finally {
       voted = true
@@ -140,7 +175,47 @@
   <form id="ai_vibe_check_vote" class="card border-1 border-base-300 bg-base-100">
     {#if voted}
       <div class="card-body">
-        <VoteSplitBar {aiVibeCheck} vote={chosen as Choice} />
+        <h4 class="merriweather card-title">
+          {getVoteTitle(aiVibeCheck.results, chosen)}
+        </h4>
+        <VoteSplitBar pseudonym_a={aiVibeCheck.pseudonym_a} pseudonym_b={aiVibeCheck.pseudonym_b} bind:newResults={newResults!} vote={chosen as Choice} />
+        <p>{i18n('aiVibeCheckResults.sum', { sum: aiVibeCheck.results.total_votes })}</p>
+        {#if Object.keys(flagsAMap).length > 0}
+          <div class="alert">
+            <div>
+              <h5 class="merriweather font-bold">{i18n('aiVibeCheckResults.flagTitle', { pseudonym: aiVibeCheck.pseudonym_a })}</h5>
+              <p class="quote line-clamp-1"><i>{`${aiVibeCheck.response_a.split(/\s+/).slice(0, 7).join(' ')}...`}</i></p>
+              <div class="flex flex-wrap">
+                {#each Object.keys(flagsAMap) as flag}
+                  <div class="badge badge-sm">
+                    <p>
+                      {i18n(`aiVibeCheckFlags.${snakeToCamel(flag)}`)}
+                      <span class="font-semibold text-info">{flagsAMap[flag]}</span>
+                    </p>
+                  </div>
+                {/each}
+              </div>
+            </div>
+          </div>
+        {/if}
+        {#if Object.keys(flagsBMap).length > 0}
+          <div class="alert">
+            <div>
+              <h5 class="merriweather font-bold">{i18n('aiVibeCheckResults.flagTitle', { pseudonym: aiVibeCheck.pseudonym_b })}</h5>
+              <p class="quote line-clamp-1"><i>{`${aiVibeCheck.response_b.split(/\s+/).slice(0, 7).join(' ')}...`}</i></p>
+              <div class="flex flex-wrap">
+                {#each Object.keys(flagsBMap) as flag}
+                  <div class="badge badge-sm">
+                    <p>
+                      {i18n(`aiVibeCheckFlags.${snakeToCamel(flag)}`)}
+                      <span class="font-semibold text-info">{flagsBMap[flag]}</span>
+                    </p>
+                  </div>
+                {/each}
+              </div>
+            </div>
+          </div>
+        {/if}
       </div>
     {:else}
       <div class="card-body">

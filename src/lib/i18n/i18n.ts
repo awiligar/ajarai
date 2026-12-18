@@ -20,6 +20,13 @@ export default {
       vagueOrGeneric: 'Vague or generic'
     },
     aiVibeCheckFlagTitle: 'Anything feel off?',
+    aiVibeCheckResults: {
+      likeYou: '{percent}% picked {pseudonym} just like you',
+      needMoreReviews: 'We need more reviews',
+      pickThisTime: '{percent}% picked {pseudonym} this time',
+      sum: '{sum} responses, no right or wrong answers',
+      flagTitle: 'What people flagged in {pseudonym}\'s response'
+    },
     aiVibeCheckVoteTitle: 'Which answer sounds more human?',
     answers: {
       correct: 'Correct',
@@ -47,8 +54,9 @@ export default {
     },
     explanation: 'Explanation',
     flashcardSection: {
+      count: '{count} cards flipped',
       heading: 'Flashcards',
-      tagline: 'Practice recall with quick flashcards.'
+      tagline: 'Practice recall with quick flashcards.',
     },
     formMagicLink: {
       checkInbox: 'Check your inbox',
@@ -132,6 +140,13 @@ export default {
       vagueOrGeneric: 'Terlalu samar atau generik'
     },
     aiVibeCheckFlagTitle: 'Ada yang terasa ganjil?',
+    aiVibeCheckResults: {
+      likeYou: '{percent}% memilih {pseudonym}, sama seperti kamu',
+      needMoreReviews: 'Kami butuh lebih banyak ulasan',
+      pickThisTime: '{percent}% memilih {pseudonym} kali ini',
+      sum: '{sum} jawaban, nggak ada jawaban benar atau salah',
+      flagTitle: 'Hal yang ditandai orang dari jawaban {pseudonym}'
+    },
     aiVibeCheckVoteTitle: 'Jawaban mana yang terdengar lebih manusiawi?',
     answers: {
       correct: 'Benar',
@@ -159,6 +174,7 @@ export default {
     },
     explanation: 'Penjelasan',
     flashcardSection: {
+      count: '{count} cards flipped',
       heading: 'Flashcard',
       tagline: 'Latih ingatanmu dengan flashcard singkat.'
     },

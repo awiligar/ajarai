@@ -243,32 +243,6 @@ declare global {
       flags_a: string[]
       flags_b: string[]
     }
-    interface VoteResponse {
-      total_votes: number
-      choices: {
-        a_much_more_human: number
-        a_more_human: number
-        a_slightly_more_human: number
-        no_difference: number
-        b_slightly_more_human: number
-        b_more_human: number
-        b_much_more_human: number
-      }
-      flags: {
-        a: {
-          does_not_sound_human: number
-          sounds_like_a_template: number
-          too_perfect: number
-          vague_or_generic: number
-        }
-        b: {
-          does_not_sound_human: number
-          sounds_like_a_template: number
-          too_perfect: number
-          vague_or_generic: number
-        }
-      }
-    }
     interface Flashcard {
       id: string
       front: I18n
