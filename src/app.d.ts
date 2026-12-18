@@ -39,6 +39,29 @@ declare global {
       title: I18n
       paragraph: I18n
     }
+    interface Article {
+      id: string
+      kind: string
+      slug: string
+      title: I18n
+      summary: I18n
+      description: I18n
+      cover_url: string
+      youtube_id: string | null
+      body_md: I18n
+      excerpt: I18n
+      platform_id: string | null
+      category: Category
+      status: string
+      is_featured: boolean
+      sort_order: number
+      published_at: string | null
+      author_id: string
+      access: string
+      created_at: string
+      updated_at: string
+      content_truncated: boolean
+    }
     interface Job {
       id: string
       platform_id: string

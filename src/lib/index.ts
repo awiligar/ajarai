@@ -85,6 +85,7 @@ const magicLink = publicEnv.magicLink,
   logout = publicEnv.logout,
   jobs = publicEnv.jobs,
   platforms = publicEnv.platforms,
+  articles = publicEnv.articles,
   academy = publicEnv.academy,
   aiVibeChecks = publicEnv.aiVibeChecks
 
@@ -129,6 +130,16 @@ export const getPlatforms = async (): Promise<ApiResponse<App.Platform[]>> => {
 
 export const getPlatform = async (slug: string): Promise<ApiResponse<App.Platform>> => {
   const res = await get(`${platforms}/${slug}`)
+  return res
+}
+
+export const getArticles = async (): Promise<ApiResponse<App.Article[]>> => {
+  const res = await get(articles)
+  return res
+}
+
+export const getArticlesBySlug = async (slug: string): Promise<ApiResponse<App.Article[]>> => {
+  const res = await get(`${articles}?slug=${slug}`)
   return res
 }
 

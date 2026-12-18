@@ -27,7 +27,7 @@
 </svelte:head>
 
 <main>
-  <section class="hero sm:min-h-[calc(100vh-64px)]">
+  <section class="hero min-h-[calc(100vh-64px)]">
     <div class="hero-content">
       <div class="prose text-center">
         <div aria-live="polite">

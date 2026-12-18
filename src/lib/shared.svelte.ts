@@ -9,6 +9,7 @@ type SharedState = {
   pending: boolean
   jobs: App.Job[]
   platforms: App.Platform[]
+  articles: App.Article[]
   academy: App.AcademyArticle[]
 }
 
@@ -18,6 +19,7 @@ export const shared = $state<SharedState>({
   user: { id: '', email: '' },
   jobs: [],
   platforms: [],
+  articles: [],
   academy: []
 })
 
