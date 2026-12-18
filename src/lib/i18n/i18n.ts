@@ -79,6 +79,7 @@ export default {
     },
     job: 'Job',
     jobs: 'Jobs',
+    jobsTagline: 'Explore AI Trainer opportunities.',
     languages: {
       en: 'English (United States)',
       id: 'Indonesian'
@@ -88,6 +89,7 @@ export default {
     optional: 'Optional',
     platform: 'Platforms',
     platforms: 'Platforms',
+    platformsTagline: 'Discover platforms where AI Trainers can put their skills to work.',
     privacyPolicy: 'Privacy policy',
     projectStatus: 'Under development',
     prompt: 'Prompt',
@@ -199,6 +201,7 @@ export default {
     },
     job: 'Pekerjaan',
     jobs: 'Lowongan kerja',
+    jobsTagline: 'Jelajahi berbagai peluang kerja sebagai AI Trainer.',
     languages: {
       en: 'Inggris (Amerika Serikat)',
       id: 'Indonesia'
@@ -208,6 +211,7 @@ export default {
     optional: 'Opsional',
     platform: 'Platform',
     platforms: 'Platform',
+    platformsTagline: 'Kenali berbagai platform tempat AI Trainer dapat menerapkan keterampilannya.',
     privacyPolicy: 'Kebijakan privasi',
     projectStatus: 'Sedang dikembangkan',
     prompt: 'Prompt',
