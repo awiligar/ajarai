@@ -79,7 +79,7 @@
           <strong>{`${i18n(`topics.${academyPageState.topics[0].heading}`)}:`}</strong>
           <span>{i18n(`topics.${academyPageState.topics[0].tagline}`)}</span>
         </p>
-        <ul class="not-prose mx-[-4px] flex flex-wrap" {@attach masonry(pageState.options)}>
+        <ul class="not-prose flex flex-wrap" {@attach masonry(pageState.options)}>
           {#each foundations as article (article.id)}
             {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
             <li class="p-1" style:width>
@@ -95,7 +95,7 @@
       <div class="prose prose-sm w-full max-w-full sm:prose-base">
         <h2 class="merriweather">{i18n('jobs')}</h2>
         <p>{i18n('jobsTagline')}</p>
-        <ul class="not-prose mx-[-4px] flex flex-wrap" {@attach masonry(pageState.options)}>
+        <ul class="not-prose flex flex-wrap" {@attach masonry(pageState.options)}>
           {#each jobs as job (job.id)}
             {@const platform = platforms.filter((v) => v.id === job.platform_id)[0]}
             {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
@@ -112,7 +112,7 @@
       <div class="prose prose-sm w-full max-w-full sm:prose-base">
         <h2 class="merriweather">{i18n('platforms')}</h2>
         <p>{i18n('platformsTagline')}</p>
-        <ul class="not-prose mx-[-4px] w-full" {@attach masonry(pageState.options)}>
+        <ul class="not-prose w-full" {@attach masonry(pageState.options)}>
           {#each platforms as platform (platform.id)}
             {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
             <li class="p-1" style:width>

@@ -1,0 +1,4 @@
+.fade-out-bottom {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, transparent 20%, black 70%, black 100%);
+  mask-image: linear-gradient(to top, transparent 0%, transparent 20%, black 70%, black 100%);
+}

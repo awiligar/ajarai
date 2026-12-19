@@ -20,41 +20,43 @@
     pageState = new AcademyArticlePageState()
 
   const obj = $derived(data as any),
+    slug = $derived(obj.slug as string),
     locale = $derived(localeMap[obj.locale as string] as 'id-ID' | 'en-US'),
     articles = $derived(obj.articles as App.AcademyArticle[]),
-    size = $derived(getImageSizeFromUrl(articles[0].cover_url!))
+    article = $derived(articles.filter((a) => a.slug === slug)[0]),
+    size = $derived(getImageSizeFromUrl(article.cover_url!))
 
   onMount(() => {
-    pageState.buildSelectionMap(articles[0])
-    pageState.buildAiVibeChecksMap(locale, articles[0])
-    pageState.buildFlashcardsMap(articles[0])
+    pageState.buildSelectionMap(article)
+    pageState.buildAiVibeChecksMap(locale, article)
+    pageState.buildFlashcardsMap(article)
   })
 </script>
 
 <svelte:head>
-  <title>{`${articles[0].title[locale]} | AjarAI`}</title>
-  <meta name="description" content={articles[0].description![locale]} />
+  <title>{`${article.title[locale]} | AjarAI`}</title>
+  <meta name="description" content={article.description![locale]} />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${articles[0].slug}`} />
-  <link rel="alternate" hreflang="en-US" href={`https://ajarai.my.id/academy/en/${articles[0].slug}`} />
-  <link rel="alternate" hreflang="id-ID" href={`https://ajarai.my.id/academy/id/${articles[0].slug}`} />
-  <link rel="alternate" hreflang="x-default" href={`https://ajarai.my.id/academy/en/${articles[0].slug}`} />
+  <link rel="canonical" href={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${article.slug}`} />
+  <link rel="alternate" hreflang="en-US" href={`https://ajarai.my.id/academy/en/${article.slug}`} />
+  <link rel="alternate" hreflang="id-ID" href={`https://ajarai.my.id/academy/id/${article.slug}`} />
+  <link rel="alternate" hreflang="x-default" href={`https://ajarai.my.id/academy/en/${article.slug}`} />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="AjarAI" />
-  <meta property="og:title" content={articles[0].title[locale]} />
-  <meta property="og:description" content={articles[0].excerpt![locale]} />
-  <meta property="og:url" content={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${articles[0].slug}`} />
-  <meta property="og:image" content={articles[0].cover_url} />
-  <meta property="og:image:alt" content={articles[0].title[locale]} />
+  <meta property="og:title" content={article.title[locale]} />
+  <meta property="og:description" content={article.excerpt![locale]} />
+  <meta property="og:url" content={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${article.slug}`} />
+  <meta property="og:image" content={article.cover_url} />
+  <meta property="og:image:alt" content={article.title[locale]} />
   <meta property="og:locale" content={locale.replace('-', '_')} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={articles[0].title[locale]} />
-  <meta name="twitter:description" content={articles[0].excerpt![locale]} />
-  <meta name="twitter:image" content={articles[0].cover_url} />
-  <meta property="article:published_time" content={`${!!articles[0].published_at ? articles[0].published_at! : articles[0].created_at}`} />
-  <meta property="article:modified_time" content={articles[0].updated_at} />
-  <meta property="article:section" content={articles[0].category.name[locale]} />
-  {#each articles[0].tags as tag}
+  <meta name="twitter:title" content={article.title[locale]} />
+  <meta name="twitter:description" content={article.excerpt![locale]} />
+  <meta name="twitter:image" content={article.cover_url} />
+  <meta property="article:published_time" content={`${!!article.published_at ? article.published_at! : article.created_at}`} />
+  <meta property="article:modified_time" content={article.updated_at} />
+  <meta property="article:section" content={article.category.name[locale]} />
+  {#each article.tags as tag}
     <meta property="article:tag" content={tag} />
   {/each}
 </svelte:head>
@@ -65,19 +67,22 @@
       <li><a href="/">{i18n[locale].home.title}</a></li>
       <li><a href="/academy">{i18n[locale].academy}</a></li>
       <li>{locale.split('-')[0]}</li>
-      <li>{articles[0].title[locale]}</li>
+      <li>{article.title[locale]}</li>
     </ul>
   </div>
 </header>
 <main>
   <section class="hero">
-    <div class="hero-content pt-10 pb-20">
-      <article class="prose">
+    <div class="relative hero-content pt-10 pb-20">
+      <aside class="absolute bottom-20 z-10 badge badge-soft badge-sm badge-primary">
+        <span>Need membership access</span>
+      </aside>
+      <article class="prose" class:fade-out-bottom={article.content_truncated}>
         <figure class="overflow-hidden rounded-box">
-          <img src={articles[0].cover_url} alt={articles[0].title[locale]} width={size?.width} height={size?.height} />
+          <img src={article.cover_url} alt={article.title[locale]} width={size?.width} height={size?.height} />
         </figure>
-        <h1 class="merriweather">{articles[0].title[locale]}</h1>
-        {#each articles[0].blocks as block (block.id)}
+        <h1 class="merriweather">{article.title[locale]}</h1>
+        {#each article.blocks as block (block.id)}
           {#if block.type === 'markdown'}
             <Sanitized html={compile((block as App.MarkdownBlock).text[locale]).code} />
           {:else if block.type === 'paragraph'}
