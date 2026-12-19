@@ -1,7 +1,15 @@
 export default {
   'en-US': {
+    aboutSection: {
+      heading: 'Making AI training accessible to everyone',
+      tagline: 'AjarAI is a learning and discovery platform that helps Indonesians explore careers in AI training. We introduce the skills, opportunities, and platforms behind the work of teaching AI to understand the world better.'
+    },
     aboutUs: 'About us',
     academy: 'Academy',
+    adSection: {
+      heading: 'Reach the people shaping the future of AI',
+      tagline: 'Connect your brand with an emerging community of AI trainers and language professionals in Indonesia. Explore advertising opportunities with AjarAI as we build the next generation of AI talent.'
+    },
     advertisement: 'Advertisement',
     aiVibeCheck: 'AI vibe check',
     aiVibeCheckChoices: {
@@ -34,19 +42,34 @@ export default {
       waiting: 'Waiting for answer...'
     },
     blog: 'Blog',
+    blogSection: {
+      heading: 'Learn, explore, and grow with AI',
+      tagline: 'Explore articles, insights, and practical guides about AI training. From understanding the basics to discovering career opportunities, find the knowledge you need to take your first steps in the industry.'
+    },
     brand: 'Brand',
+    brandSection: {
+      colors: 'Colors',
+      font: 'Font-family',
+      heading: 'The AjarAI identity',
+      tagline: 'The thinking behind our design.'
+    },
     comingSoon: 'Coming soon',
     company: 'Company',
     contact: 'Contact',
+    contactSection: {
+      devEmail: 'Our developer email',
+      heading: 'We\'d love to hear from you',
+      tagline: 'Have a question, an idea, or an opportunity to collaborate? Whether you\'re a learner, business, or potential partner, we\'re always open to meaningful conversations. Get in touch with the AjarAI team.'
+    },
     errorPage: {
       backToHome: 'Back to home',
       errorStatus: 'Error {status}',
-      pageNotFound: 'This page doesn’t exist',
+      pageNotFound: 'This page doesn\'t exist',
       pageNotFoundDescription: 'Check the address, or head back home.',
       pingAgain: 'Ping it again',
       retryDescription: 'Give it about a minute, then try again.',
       serverNapping: 'Our server is napping',
-      serverNappingDescription: 'It dozes off when no one’s around. You can wake it.',
+      serverNappingDescription: 'It dozes off when no one\'s around. You can wake it.',
       somethingWentWrong: 'Something went wrong',
       tryAgain: 'Try again',
       wakeServer: 'Wake the server',
@@ -122,8 +145,16 @@ export default {
     you: 'You'
   },
   'id-ID': {
+    aboutSection: {
+      heading: 'Membuka kesempatan belajar AI training untuk semua',
+      tagline: 'AjarAI adalah platform pembelajaran dan eksplorasi karier yang membantu masyarakat Indonesia mengenal dunia AI training. Kami memperkenalkan keterampilan, peluang kerja, dan platform di balik proses mengajarkan AI untuk memahami dunia dengan lebih baik.'
+    },
     aboutUs: 'Tentang kami',
     academy: 'Akademi',
+    adSection: {
+      heading: 'Jangkau mereka yang ikut membentuk masa depan AI',
+      tagline: 'Hubungkan brand Anda dengan komunitas AI Trainer dan profesional bahasa yang terus berkembang di Indonesia. Jelajahi peluang beriklan bersama AjarAI untuk mendukung generasi talenta AI berikutnya.'
+    },
     advertisement: 'Iklan',
     aiVibeCheck: 'Cek vibe AI',
     aiVibeCheckChoices: {
@@ -156,10 +187,25 @@ export default {
       waiting: 'Menunggu jawaban...'
     },
     blog: 'Blog',
+    blogSection: {
+      heading: 'Belajar, mengenal, dan berkembang bersama AI',
+      tagline: 'Temukan artikel, wawasan, dan panduan praktis seputar AI training. Mulai dari memahami dasar-dasarnya hingga mengenal peluang karier, dapatkan pengetahuan untuk memulai perjalanan Anda di industri ini.'
+    },
     brand: 'Merek',
+    brandSection: {
+      colors: 'Warna-warna',
+      font: 'Keluarga font',
+      heading: 'Identitas AjarAI',
+      tagline: 'Filosofi di balik desain kami.'
+    },
     comingSoon: 'Segera hadir',
     company: 'Perusahaan',
     contact: 'Kontak',
+    contactSection: {
+      devEmail: 'Email pengembang kami',
+      heading: 'Kami senang mendengar dari Anda',
+      tagline: 'Punya pertanyaan, ide, atau peluang kolaborasi? Baik Anda seorang pelajar, pelaku bisnis, maupun calon mitra, kami selalu terbuka untuk berdiskusi. Hubungi tim AjarAI.'
+    },
     errorPage: {
       backToHome: 'Kembali ke beranda',
       errorStatus: 'Ups, terjadi kesalahan {status}',
