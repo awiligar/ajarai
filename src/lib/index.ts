@@ -44,8 +44,7 @@ async function send({ method, path, data, token }: SendOptions): Promise<any> {
     (opts.headers as Record<string, string>)['Authorization'] = `Bearer ${token}`
   }
 
-  const input = path.startsWith('/auth') ? `${base}${path}` : `${base}${version}${path}`
-  const res = await fetch(input, opts)
+  const res = await fetch(`${base}${version}${path}`, opts)
   const text = await res.text()
 
   if (res.ok) {
@@ -91,19 +90,19 @@ const magicLink = publicEnv.magicLink,
 
 export type ApiResponse<T> = App.ApiSuccess<T> | App.ApiError
 
-export const requestMagicLink = async (email: string) => {
+export const requestMagicLink = async (email: string): Promise<{ error: string | null; message: string | null }> => {
   const data = { email }
   const res = await post(magicLink, data)
   return res
 }
 
-export const getVerify = async (token: string) => {
+export const getVerify = async (token: string): Promise<ApiResponse<App.Session>> => {
   const data = { token, response_mode: "bearer" }
   const res = await post(verify, data)
   return res
 }
 
-export const getMe = async (token: string) => {
+export const getMe = async (token: string): Promise<ApiResponse<App.User>> => {
   const res = await get(me, token)
   return res
 }

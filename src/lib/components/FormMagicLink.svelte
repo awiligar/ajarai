@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { i18n } from '#lib/shared.svelte.ts'
+  import { addToast, i18n, shared } from '#lib/shared.svelte.ts'
   import { fetchMagicLink } from '../fetchers'
   import UserRound from './icons/lucide/UserRound.svelte'
 
@@ -15,17 +15,30 @@
     const email = formData.get('email') as string
 
     pending = true
-    const res = await fetchMagicLink({ email })
 
-    if (res.ok) {
+    try {
+      const res = await fetchMagicLink({ email })
+
+      if (res.error) {
+        addToast({ message: res.error })
+        return
+      }
+
       sent = true
-    } else {
-      alert(res.message)
+      addToast({ message: res.message! })
+    } catch (error) {
+      console.error('Failed to send magic link:', error)
+
+      addToast({
+        message: error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+      })
+    } finally {
+      pending = false
     }
   }
 </script>
 
-<button class="btn btn-circle" popovertarget="popover-1" style="anchor-name:--anchor-1">
+<button class={['btn btn-circle', { 'opacity-0': shared.pendingAuth }]} popovertarget="popover-1" style="anchor-name:--anchor-1">
   <UserRound class="h-5 w-5" />
 </button>
 <div class="dropdown dropdown-end w-80 rounded-box bg-base-100 shadow-sm" popover id="popover-1" style="position-anchor:--anchor-1">

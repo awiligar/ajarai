@@ -14,7 +14,11 @@
 
 <div class="card rounded-xl border-1 border-base-content/10 bg-base-100">
   <figure class="p-1 sm:p-6">
-    <img class="rounded-box" src={article.cover_url} alt={article.title[locale]} width={size.width} height={size.height} />
+    {#if !!article.cover_url}
+      <img class="rounded-box" src={article.cover_url} alt={article.title[locale]} width={size.width} height={size.height} />
+    {:else}
+      <img class="rounded-box" src="https://ajarai.my.id/og-image.jpg" alt={article.title[locale]} />
+    {/if}
   </figure>
   <a class="card-body link p-2 link-hover sm:p-6" hreflang={locale} {href}>
     <h3 class="merriweather line-clamp-2 text-sm">{article.title[locale]}</h3>

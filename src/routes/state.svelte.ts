@@ -2,6 +2,8 @@ import { onNavigate } from '$app/navigation'
 import i18n from "#lib/i18n/i18n.ts"
 import type { Attachment } from 'svelte/attachments'
 import type Masonry from 'masonry-layout'
+import { shared } from '#lib/shared.svelte.ts'
+import { fetchMe } from '#lib/fetchers/index.ts'
 
 export class HomePageState {
   heroContentWidth = $state(0)
@@ -33,5 +35,13 @@ export class HomePageState {
         })
       })
     })
+  }
+
+  onAuth = async () => {
+    if (!shared.user.email) {
+      const res = await fetchMe()
+      if (!!res.data) shared.user = res.data
+      shared.pendingAuth = false
+    }
   }
 }

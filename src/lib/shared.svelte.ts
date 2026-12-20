@@ -6,7 +6,7 @@ import { generateId } from './utils'
 type SharedState = {
   locale: 'id-ID' | 'en-US'
   user: App.User
-  pending: boolean
+  pendingAuth: boolean
   jobs: App.Job[]
   platforms: App.Platform[]
   articles: App.Article[]
@@ -15,7 +15,7 @@ type SharedState = {
 
 export const shared = $state<SharedState>({
   locale: 'en-US',
-  pending: true,
+  pendingAuth: true,
   user: { id: '', email: '' },
   jobs: [],
   platforms: [],

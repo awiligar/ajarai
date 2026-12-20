@@ -1,7 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
-
-  import { fetchMe } from '#fetchers'
   import { masonry } from '#lib/masonry.ts'
   import { i18n, shared } from '#lib/shared.svelte.ts'
 
@@ -23,18 +20,6 @@
     platforms = $derived(obj.platforms as App.Platform[]),
     academyArticles = $derived(obj.academy as App.AcademyArticle[]),
     foundations = $derived(academyArticles.filter((a) => a.category.slug === 'foundation'))
-
-  const onUser = async () => {
-    if (!shared.user.id) {
-      const res = await fetchMe()
-      shared.user = res as App.User
-    }
-    shared.pending = false
-  }
-
-  onMount(() => {
-    onUser()
-  })
 </script>
 
 <svelte:head>

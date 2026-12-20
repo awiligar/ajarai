@@ -1,27 +1,22 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { goto } from '$app/navigation'
 
-  import { i18n, shared } from '#lib/shared.svelte.ts'
-  import { fetchMe } from '#fetchers'
+  import { i18n } from '#lib/shared.svelte.ts'
 
   import type { PageData } from './$types'
+  import { VerifyPageState } from './state.svelte'
 
-  let { data }: { data: PageData } = $props()
+  let pageState = new VerifyPageState(),
+    { data }: { data: PageData } = $props()
 
   const obj = $derived(data as any),
+    error = $derived(obj.error as string),
+    message = $derived(obj.message as string),
     token = $derived(obj.token as string)
 
-  const onToken = async () => {
-    if (!!token) {
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      const res = await fetchMe()
-      shared.user = res as App.User
-      goto('/')
-    }
-  }
-
-  onMount(() => onToken())
+  onMount(() => {
+    pageState.onVerify(token, error, message)
+  })
 </script>
 
 <main>

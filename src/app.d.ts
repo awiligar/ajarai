@@ -17,6 +17,11 @@ declare global {
       error: string
       data?: undefined
     }
+    interface Session {
+      expires_at: string
+      session_token: string
+      token_type: string
+    }
     interface Toast {
       id: string
       message: string

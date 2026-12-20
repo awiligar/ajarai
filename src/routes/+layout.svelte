@@ -20,6 +20,7 @@
 
   onMount(() => {
     shared.locale = pageState.getLang()
+    pageState.onAuth()
   })
 </script>
 

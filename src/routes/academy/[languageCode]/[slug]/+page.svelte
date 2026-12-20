@@ -74,9 +74,11 @@
 <main>
   <section class="hero">
     <div class="relative hero-content pt-10 pb-20">
-      <aside class="absolute bottom-20 z-10 badge badge-soft badge-sm badge-primary">
-        <span>Need membership access</span>
-      </aside>
+      {#if article.content_truncated}
+        <aside class="absolute bottom-20 z-10 badge badge-soft badge-sm badge-primary">
+          <span>{i18n[locale].needMembershipAccess}</span>
+        </aside>
+      {/if}
       <article class={['prose', { 'fade-out-bottom': article.content_truncated }]}>
         <figure class="overflow-hidden rounded-box">
           <img src={article.cover_url} alt={article.title[locale]} width={size?.width} height={size?.height} />

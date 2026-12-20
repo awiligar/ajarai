@@ -13,12 +13,18 @@ export const fetcher = async (path: string, data: any, method = "POST") => {
   return await result.json()
 }
 
-export const fetchMagicLink = async (request: any) => {
-  return await fetcher('auth/magic-link', request)
+export const fetchMagicLink = async (request: any): Promise<{ error: string | null; message: string | null }> => {
+  const res = await fetcher('auth/magic-link', request)
+  return res as { error: string | null; message: string | null }
 }
 
-export const fetchMe = async () => {
-  return await fetcher('auth/me', {}, 'GET')
+export const fetchLogOut = async () => {
+  return await fetcher('auth/logout', {})
+}
+
+export const fetchMe = async (): Promise<ApiResponse<App.User>> => {
+  const res = await fetcher('auth/me', {}, 'GET')
+  return res as ApiResponse<App.User>
 }
 
 export const fetchResolveAiVibeCheck = async (request: any): Promise<ApiResponse<App.ResolvedAiVibeCheck>> => {
