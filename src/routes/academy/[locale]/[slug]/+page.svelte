@@ -22,8 +22,7 @@
   const obj = $derived(data as any),
     slug = $derived(obj.slug as string),
     locale = $derived(localeMap[obj.locale as string] as 'id-ID' | 'en-US'),
-    articles = $derived(obj.articles as App.AcademyArticle[]),
-    article = $derived(articles.filter((a) => a.slug === slug)[0]),
+    article = $derived(obj.slug as App.AcademyArticle),
     size = $derived(getImageSizeFromUrl(article.cover_url!))
 
   onMount(() => {
@@ -37,15 +36,15 @@
   <title>{`${article.title[locale]} | AjarAI`}</title>
   <meta name="description" content={article.description![locale]} />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${article.slug}`} />
-  <link rel="alternate" hreflang="en-US" href={`https://ajarai.my.id/academy/en/${article.slug}`} />
-  <link rel="alternate" hreflang="id-ID" href={`https://ajarai.my.id/academy/id/${article.slug}`} />
-  <link rel="alternate" hreflang="x-default" href={`https://ajarai.my.id/academy/en/${article.slug}`} />
+  <link rel="canonical" href={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${slug}`} />
+  <link rel="alternate" hreflang="en-US" href={`https://ajarai.my.id/academy/en/${slug}`} />
+  <link rel="alternate" hreflang="id-ID" href={`https://ajarai.my.id/academy/id/${slug}`} />
+  <link rel="alternate" hreflang="x-default" href={`https://ajarai.my.id/academy/en/${slug}`} />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="AjarAI" />
   <meta property="og:title" content={article.title[locale]} />
   <meta property="og:description" content={article.excerpt![locale]} />
-  <meta property="og:url" content={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${article.slug}`} />
+  <meta property="og:url" content={`https://ajarai.my.id/academy/${locale.split('-')[0]}/${slug}`} />
   <meta property="og:image" content={article.cover_url} />
   <meta property="og:image:alt" content={article.title[locale]} />
   <meta property="og:locale" content={locale.replace('-', '_')} />

@@ -138,8 +138,8 @@ export const getArticles = async (): Promise<ApiResponse<App.Article[]>> => {
   return res
 }
 
-export const getArticlesBySlug = async (slug: string): Promise<ApiResponse<App.Article[]>> => {
-  const res = await get(`${articles}?slug=${slug}`)
+export const getArticlesBySlug = async (slug: string): Promise<ApiResponse<App.Article>> => {
+  const res = await get(`${articles}/${slug}`)
   return res
 }
 
@@ -149,7 +149,7 @@ export const getAcademyArticles = async (): Promise<ApiResponse<App.AcademyArtic
 }
 
 export const getAcademyArticlesBySlug = async (slug: string): Promise<ApiResponse<App.AcademyArticle>> => {
-  const res = await get(`${academy}?slug=${slug}`)
+  const res = await get(`${academy}/${slug}`)
   return res
 }
 
