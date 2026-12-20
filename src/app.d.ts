@@ -30,10 +30,19 @@ declare global {
     interface User {
       id: string
       email: string
+      is_plus: boolean
     }
     interface I18n {
       'en-US': string
       'id-ID': string
+    }
+    interface Plan {
+      id: string
+      code: string
+      name: I18n
+      price_idr: number
+      duration_days: number
+      created_at: string
     }
     interface Size {
       width: number

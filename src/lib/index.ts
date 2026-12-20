@@ -83,6 +83,7 @@ const magicLink = publicEnv.magicLink,
   me = publicEnv.me,
   logout = publicEnv.logout,
   jobs = publicEnv.jobs,
+  plans = publicEnv.plans,
   platforms = publicEnv.platforms,
   articles = publicEnv.articles,
   academy = publicEnv.academy,
@@ -109,6 +110,11 @@ export const getMe = async (token: string): Promise<ApiResponse<App.User>> => {
 
 export const logOut = async (session: string) => {
   const res = await post(logout, {}, session)
+  return res
+}
+
+export const getPlans = async (): Promise<ApiResponse<App.Plan[]>> => {
+  const res = await get(plans)
   return res
 }
 

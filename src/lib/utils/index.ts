@@ -1,3 +1,15 @@
+type FormatPriceOptions = {
+  currency?: string
+  locale?: string
+  minimumFractionDigits?: number
+  maximumFractionDigits?: number
+}
+
+export const formatPrice = (amount: number, options: FormatPriceOptions = {}): string => {
+  const { currency = 'IDR', locale = 'id-ID', minimumFractionDigits, maximumFractionDigits = 2 } = options
+  return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits, maximumFractionDigits }).format(amount)
+}
+
 export type DateInput = Date | string | number
 
 const DEFAULT_LOCALE = 'en'
@@ -42,15 +54,7 @@ const DAY = 86_400_000
  * "now", "5 minutes ago", "in 2 hours", "today", "yesterday",
  * "3 days ago", "last week", then absolute date.
  */
-export const formatRelative = (
-  input: DateInput | null | undefined,
-  {
-    locale = DEFAULT_LOCALE,
-    now = Date.now(),
-    todayAsLabel = false,
-    maxRelativeDays = 30
-  }: RelativeOptions = {}
-): string => {
+export const formatRelative = (input: DateInput | null | undefined, { locale = DEFAULT_LOCALE, now = Date.now(), todayAsLabel = false, maxRelativeDays = 30 }: RelativeOptions = {}): string => {
   const date = toDate(input)
   if (!date) return ''
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })

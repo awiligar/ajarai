@@ -27,6 +27,11 @@ export const fetchMe = async (): Promise<ApiResponse<App.User>> => {
   return res as ApiResponse<App.User>
 }
 
+export const fetchPlans = async (): Promise<ApiResponse<App.Plan[]>> => {
+  const res = await fetcher('plans', {}, 'GET')
+  return res as ApiResponse<App.Plan[]>
+}
+
 export const fetchResolveAiVibeCheck = async (request: any): Promise<ApiResponse<App.ResolvedAiVibeCheck>> => {
   const res = await fetcher('resolve-ai-vibe-check', request)
   return res as ApiResponse<App.ResolvedAiVibeCheck>

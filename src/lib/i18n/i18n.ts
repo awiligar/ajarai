@@ -113,6 +113,16 @@ export default {
     modelLabel: '{pseudonym}\'s response',
     needMembershipAccess: 'Need membership access',
     optional: 'Optional',
+    plansSection: {
+      free: 'Free',
+      freeDescription: 'Everything except the academy.',
+      get: 'Get',
+      heading: 'Plans and pricing',
+      plusMonthly: 'Plus monthly',
+      plusMonthlyDescription: 'Academy.',
+      plusYearly: 'Plus yearly',
+      plusYearlyDescription: 'Just like “plus monthly,” but for a longer duration.'
+    },
     platform: 'Platforms',
     platforms: 'Platforms',
     platformsTagline: 'Discover platforms where AI Trainers can put their skills to work.',
@@ -261,6 +271,16 @@ export default {
     modelLabel: 'Respon {pseudonym}',
     needMembershipAccess: 'Membutuhkan akses member',
     optional: 'Opsional',
+    plansSection: {
+      free: 'Gratis',
+      freeDescription: 'Semuanya kecuali akademi.',
+      get: 'Dapatkan',
+      heading: 'Paket dan harga',
+      plusMonthly: 'Plus bulanan',
+      plusMonthlyDescription: 'Akademi.',
+      plusYearly: 'Plus tahunan',
+      plusYearlyDescription: 'Sama kaya “plus monthly” tapi lebih lama.'
+    },
     platform: 'Platform',
     platforms: 'Platform',
     platformsTagline: 'Kenali berbagai platform tempat AI Trainer dapat menerapkan keterampilannya.',
