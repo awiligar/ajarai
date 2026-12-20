@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { i18n } from '#lib/shared.svelte.ts'
+  import { addToast, i18n, shared } from '#lib/shared.svelte.ts'
   import { goto } from '$app/navigation'
   import { fetchLogOut } from '../fetchers'
 
@@ -10,6 +10,8 @@
     event.preventDefault()
     await fetchLogOut()
     pending = false
+    shared.user = { id: '', email: '' }
+    addToast({ message: i18n('logOutSuccess') })
     goto('/')
   }
 </script>
