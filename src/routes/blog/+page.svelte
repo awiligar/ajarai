@@ -3,6 +3,8 @@
   import { getImageSizeFromUrl } from '#lib/utils/index.ts'
   import type { PageData } from './$types'
 
+  const coverFallback = 'http://ajarai.my.id/og-image.jpg'
+
   let { data }: { data: PageData } = $props()
 
   const obj = $derived(data as any),
@@ -26,7 +28,11 @@
             <li>
               <div class="card bg-base-100">
                 <figure>
-                  <img src={article.cover_url} alt={article.title[shared.locale]} width={size.width} height={size.height} />
+                  {#if !!article.cover_url}
+                    <img src={article.cover_url} alt={article.title[shared.locale]} width={size.width} height={size.height} />
+                  {:else}
+                    <img src={coverFallback} alt={article.title[shared.locale]} />
+                  {/if}
                 </figure>
                 <a class="card-body link link-hover" hreflang={shared.locale} {href}>
                   <h2 class="merriweather card-title line-clamp-2 text-sm">{article.title[shared.locale]}</h2>

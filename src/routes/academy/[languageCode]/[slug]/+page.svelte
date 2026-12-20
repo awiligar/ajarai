@@ -14,7 +14,8 @@
   import type { PageData } from './$types'
   import { AcademyArticlePageState } from './state.svelte'
 
-  const localeMap: Record<string, string> = { en: 'en-US', id: 'id-ID' }
+  const coverFallback = 'http://ajarai.my.id/og-image.jpg',
+    localeMap: Record<string, string> = { en: 'en-US', id: 'id-ID' }
 
   let { data }: { data: PageData } = $props(),
     pageState = new AcademyArticlePageState()
@@ -24,6 +25,7 @@
     languageCode = $derived(obj.languageCode as string),
     locale = $derived(localeMap[languageCode] as 'id-ID' | 'en-US'),
     article = $derived(obj.article as App.AcademyArticle),
+    cover = $derived(!!article.cover_url ? article.cover_url : coverFallback),
     size = $derived(getImageSizeFromUrl(article.cover_url!))
 
   onMount(() => {
@@ -46,13 +48,13 @@
   <meta property="og:title" content={article.title[locale]} />
   <meta property="og:description" content={article.excerpt![locale]} />
   <meta property="og:url" content={`https://ajarai.my.id/academy/${languageCode}/${slug}`} />
-  <meta property="og:image" content={article.cover_url} />
+  <meta property="og:image" content={cover} />
   <meta property="og:image:alt" content={article.title[locale]} />
   <meta property="og:locale" content={locale.replace('-', '_')} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={article.title[locale]} />
   <meta name="twitter:description" content={article.excerpt![locale]} />
-  <meta name="twitter:image" content={article.cover_url} />
+  <meta name="twitter:image" content={cover} />
   <meta property="article:published_time" content={`${!!article.published_at ? article.published_at! : article.created_at}`} />
   <meta property="article:modified_time" content={article.updated_at} />
   <meta property="article:section" content={article.category.name[locale]} />
@@ -81,7 +83,11 @@
       {/if}
       <article class={['prose', { 'fade-out-bottom': article.content_truncated }]}>
         <figure class="overflow-hidden rounded-box">
-          <img src={article.cover_url} alt={article.title[locale]} width={size?.width} height={size?.height} />
+          {#if !!article.cover_url}
+            <img src={article.cover_url} alt={article.title[locale]} width={size?.width} height={size?.height} />
+          {:else}
+            <img src={coverFallback} alt={article.title[locale]} />
+          {/if}
         </figure>
         <h1 class="merriweather">{article.title[locale]}</h1>
         {#each article.blocks as block (block.id)}

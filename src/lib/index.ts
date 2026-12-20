@@ -132,23 +132,23 @@ export const getPlatform = async (slug: string): Promise<ApiResponse<App.Platfor
   return res
 }
 
-export const getArticles = async (): Promise<ApiResponse<App.Article[]>> => {
-  const res = await get(articles)
+export const getArticles = async (token?: string | undefined): Promise<ApiResponse<App.Article[]>> => {
+  const res = await get(articles, token)
   return res
 }
 
-export const getArticlesBySlug = async (slug: string): Promise<ApiResponse<App.Article>> => {
-  const res = await get(`${articles}/${slug}`)
+export const getArticlesBySlug = async (slug: string, token?: string | undefined): Promise<ApiResponse<App.Article>> => {
+  const res = await get(`${articles}/${slug}`, token)
   return res
 }
 
-export const getAcademyArticles = async (): Promise<ApiResponse<App.AcademyArticle[]>> => {
-  const res = await get(academy)
+export const getAcademyArticles = async (token?: string | undefined): Promise<ApiResponse<App.AcademyArticle[]>> => {
+  const res = await get(academy, token)
   return res
 }
 
-export const getAcademyArticlesBySlug = async (slug: string): Promise<ApiResponse<App.AcademyArticle>> => {
-  const res = await get(`${academy}/${slug}`)
+export const getAcademyArticlesBySlug = async (slug: string, token?: string | undefined): Promise<ApiResponse<App.AcademyArticle>> => {
+  const res = await get(`${academy}/${slug}`, token)
   return res
 }
 

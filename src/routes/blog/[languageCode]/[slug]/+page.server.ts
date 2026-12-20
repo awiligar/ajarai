@@ -2,8 +2,9 @@ import { getArticlesBySlug } from '#lib'
 import { compile } from 'mdsvex'
 import type { PageServerLoad } from './$types'
 
-export const load: PageServerLoad = async ({ params }) => {
-  const res = await getArticlesBySlug(params.slug)
+export const load: PageServerLoad = async ({ params, cookies }) => {
+  const token: string | undefined = cookies.get('session')
+  const res = await getArticlesBySlug(params.slug, token)
   const article = res.data!
   const localeMap: Record<string, string> = { en: 'en-US', id: 'id-ID' }
   const locale = localeMap[params.languageCode]
