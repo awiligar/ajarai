@@ -10,10 +10,10 @@
 </script>
 
 <div class="flex items-center gap-1 rounded-box border-1 border-base-content/20 bg-base-200 p-1">
-  <Globe class="h-[1em] hidden sm:block opacity-60" />
+  <Globe class="hidden h-[1em] opacity-60 sm:block" />
   <div class="join" role="radiogroup" id="group-language-switcher">
     {#each Object.keys(t9n) as locale}
-      {@const label = i18n(`languages.${locale.split('-')[0]}`)}
+      {const label = $derived(i18n(`languages.${locale.split('-')[0]}`))}
       <input class="btn join-item btn-xs" type="radio" name="options" id={locale} value={locale} aria-label={`${label}`} bind:group={shared.locale} onchange={onChange} />
     {/each}
   </div>

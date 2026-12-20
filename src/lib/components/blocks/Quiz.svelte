@@ -16,7 +16,7 @@
     <h4 class="merriweather card-title">{block.question[locale]}</h4>
     <fieldset class="grid justify-stretch gap-2">
       {#each block.options as option (option.id)}
-        {@const disabled = !!answer && option.id !== answer}
+        {const disabled = $derived(!!answer && option.id !== answer)}
         <label class="btn w-full justify-start text-start btn-sm sm:btn-md" for={`${block.id}_${option.id}`}>
           <input class="radio radio-xs" id={`${block.id}_${option.id}`} name={`${block.id}_${option.id}`} type="radio" aria-label={option.id} value={option.id} bind:group={answer} {disabled} />
           <span class="pl-2 uppercase">{`${option.id}. `}</span>
@@ -33,7 +33,7 @@
         <span>{i18n('quizSection.incorrect', { answer: block.correctAnswer!.toLocaleUpperCase() })}</span>
       </div>
     {/if}
-    <div class="collapse border border-base-300 bg-base-200" class:collapse-arrow={!!answer}>
+    <div class={['collapse', { 'collapse-arrow': !!answer }, 'border border-base-300 bg-base-200']}>
       {#if !!answer}
         <input type="radio" name="accordion-1" />
         <div class="merriweather collapse-title font-semibold">{i18n('explanation')}</div>

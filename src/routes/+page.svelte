@@ -81,7 +81,7 @@
         </p>
         <ul class="not-prose flex flex-wrap" {@attach masonry(pageState.options)}>
           {#each foundations as article (article.id)}
-            {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
+            {const width = $derived(!!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)')}
             <li class="p-1" style:width>
               <AcademyCard {article} locale={shared.locale} />
             </li>
@@ -97,8 +97,8 @@
         <p>{i18n('jobsTagline')}</p>
         <ul class="not-prose flex flex-wrap" {@attach masonry(pageState.options)}>
           {#each jobs as job (job.id)}
-            {@const platform = platforms.filter((v) => v.id === job.platform_id)[0]}
-            {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
+            {const platform = $derived(platforms.filter((v) => v.id === job.platform_id)[0])}
+            {const width = $derived(!!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)')}
             <li class="p-1" style:width>
               <JobCard {platform} {job} locale={shared.locale} />
             </li>
@@ -114,7 +114,7 @@
         <p>{i18n('platformsTagline')}</p>
         <ul class="not-prose w-full" {@attach masonry(pageState.options)}>
           {#each platforms as platform (platform.id)}
-            {@const width = !!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)'}
+            {const width = $derived(!!pageState.colWidth ? `${pageState.colWidth}px` : 'calc(50% - 4px)')}
             <li class="p-1" style:width>
               <PlatformCard {platform} />
             </li>

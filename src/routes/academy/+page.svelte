@@ -59,7 +59,7 @@
                 <div class="my-3 rounded-box bg-base-100">
                   <ul class="menu w-full">
                     {#each academy.filter((v) => v.category.slug === topic.category) as article (article.id)}
-                      {@const href = `/academy/${shared.locale.split('-')[0]}/${article.slug}`}
+                      {const href = $derived(`/academy/${shared.locale.split('-')[0]}/${article.slug}`)}
                       <li>
                         <a class="w-full" hreflang={shared.locale} {href}>
                           {article.title[shared.locale]}

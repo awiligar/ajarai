@@ -25,8 +25,8 @@
         <h1 class="merriweather text-xl font-bold">{i18n('jobs')}</h1>
         <ul class="flex flex-wrap gap-2 py-6">
           {#each jobs as job (job.id)}
-            {@const platform = platforms.filter((v) => v.id === job.platform_id)[0]}
-            {@const pay = job.pay_min === job.pay_max ? `${job.pay_max}` : `${job.pay_min}-${job.pay_max}`}
+            {const platform = $derived(platforms.filter((v) => v.id === job.platform_id)[0])}
+            {const pay = $derived(job.pay_min === job.pay_max ? `${job.pay_max}` : `${job.pay_min}-${job.pay_max}`)}
             <li class="w-full rounded-box border-1 border-base-content/10 bg-base-100 sm:max-w-xs">
               <div class="p-10">
                 <figure class="inline-block overflow-hidden rounded-box border-1 border-base-300 bg-base-100">

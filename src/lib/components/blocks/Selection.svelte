@@ -12,6 +12,14 @@
 
   let b = $derived(block as App.SelectionBlock)
 
+  const aCorrect = $derived(!!selectionMap[b.id] && selectionMap[b.id] === b.correct_answer),
+    aIncorrect = $derived(!!selectionMap[b.id] && selectionMap[b.id] !== b.correct_answer),
+    aDisabled = $derived(!!selectionMap[b.id] && selectionMap[b.id] === 'b')
+
+  const bCorrect = $derived(!!selectionMap[b.id] && selectionMap[b.id] === b.correct_answer),
+    bIncorrect = $derived(!!selectionMap[b.id] && selectionMap[b.id] !== b.correct_answer),
+    bDisabled = $derived(!!selectionMap[b.id] && selectionMap[b.id] === 'a')
+
   const typed = (text: string) => typedInView({ strings: [text], typeSpeed: 2, loop: false })
 </script>
 
@@ -21,17 +29,7 @@
       {b.label_a![locale]}
     </span>
     <span {@attach typed(b.text_a![locale])}></span>
-    <input
-      class="block opacity-0"
-      class:is-correct={!!selectionMap[b.id] && selectionMap[b.id] === b.correct_answer}
-      class:is-incorrect={!!selectionMap[b.id] && selectionMap[b.id] !== b.correct_answer}
-      type="radio"
-      id={`${b.type}_${b.id}_a`}
-      name={`${b.type}_${b.id}_a`}
-      value="a"
-      disabled={!!selectionMap[b.id] && selectionMap[b.id] === 'b'}
-      bind:group={selectionMap[b.id]}
-    />
+    <input class={[{ 'is-correct': aCorrect }, { 'is-incorrect': aIncorrect }, 'block opacity-0']} type="radio" id={`${b.type}_${b.id}_a`} name={`${b.type}_${b.id}_a`} value="a" disabled={aDisabled} bind:group={selectionMap[b.id]} />
     {#if !!selectionMap[b.id] && selectionMap[b.id] === 'a'}
       <span class={`selection-block-badge badge badge-sm ${b.correct_answer === 'a' ? 'badge-success' : 'badge-error'}`}>
         {#if b.correct_answer === 'a'}
@@ -47,17 +45,7 @@
       {b.label_b![locale]}
     </span>
     <span {@attach typed(b.text_b![locale])}></span>
-    <input
-      class="block opacity-0"
-      class:is-correct={!!selectionMap[b.id] && selectionMap[b.id] === b.correct_answer}
-      class:is-incorrect={!!selectionMap[b.id] && selectionMap[b.id] !== b.correct_answer}
-      type="radio"
-      id={`${b.type}_${b.id}_b`}
-      name={`${b.type}_${b.id}_b`}
-      value="b"
-      disabled={!!selectionMap[b.id] && selectionMap[b.id] === 'a'}
-      bind:group={selectionMap[b.id]}
-    />
+    <input class={[{ 'is-correct': bCorrect }, { 'is-incorrect': bIncorrect }, 'block opacity-0']} type="radio" id={`${b.type}_${b.id}_b`} name={`${b.type}_${b.id}_b`} value="b" disabled={bDisabled} bind:group={selectionMap[b.id]} />
     {#if !!selectionMap[b.id] && selectionMap[b.id] === 'b'}
       <span class={`selection-block-badge badge badge-sm ${b.correct_answer === 'b' ? 'badge-success' : 'badge-error'}`}>
         {#if b.correct_answer === 'b'}

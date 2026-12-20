@@ -25,12 +25,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@mdsvex/plugin-anchors": "^0.1.0",
-    "@mdsvex/plugin-code-blocks": "^0.1.0",
-    "@mdsvex/plugin-external-links": "^0.1.0",
-    "@mdsvex/plugin-figures": "^0.1.0",
-    "@mdsvex/plugin-page-data": "^0.1.0",
-    "@mdsvex/plugin-toc": "^0.1.0",
     "@mdsvex/prettier-plugin": "^0.1.0",
     "@sveltejs/adapter-cloudflare": "^8.0.2",
     "@sveltejs/kit": "^3.2.0",

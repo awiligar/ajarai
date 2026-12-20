@@ -21,8 +21,8 @@
         <p>{i18n('blogSection.tagline')}</p>
         <ul class="not-prose">
           {#each articles as article (article.id)}
-            {@const href = `/blog/${shared.locale.split('-')[0]}/${article.slug}`}
-            {@const size:App.Size = getImageSizeFromUrl(article.cover_url!)!}
+            {const href = $derived(`/blog/${shared.locale.split('-')[0]}/${article.slug}`)}
+            {const size: App.Size = $derived(getImageSizeFromUrl(article.cover_url!)!)}
             <li>
               <div class="card bg-base-100">
                 <figure>
