@@ -6,7 +6,7 @@
   import favicon from '#lib/assets/favicon.svg'
   import Footer from '#lib/components/Footer.svelte'
   import NavBar from '#lib/components/NavBar.svelte'
-  import PlansModal from '#lib/components/PlansModal.svelte'
+  import MembershipModal from '#lib/components/MembershipModal.svelte'
   import Toasts from '#lib/components/Toasts.svelte'
   import { i18n, shared } from '#lib/shared.svelte.ts'
 
@@ -29,7 +29,7 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<PlansModal />
+<MembershipModal />
 <Toasts />
 <header class="grid justify-center">
   <aside class="shimmer"><span class="badge badge-soft badge-xs">{i18n('projectStatus')}</span></aside>

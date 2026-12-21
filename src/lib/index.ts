@@ -84,6 +84,7 @@ const magicLink = publicEnv.magicLink,
   logout = publicEnv.logout,
   jobs = publicEnv.jobs,
   plans = publicEnv.plans,
+  plus = publicEnv.plus,
   platforms = publicEnv.platforms,
   articles = publicEnv.articles,
   academy = publicEnv.academy,
@@ -115,6 +116,22 @@ export const logOut = async (session: string) => {
 
 export const getPlans = async (): Promise<ApiResponse<App.Plan[]>> => {
   const res = await get(plans)
+  return res
+}
+
+export const checkout = async (planCode: string, token: string): Promise<ApiResponse<App.Checkout>> => {
+  const data = { plan_code: planCode }
+  const res = await post(`${plus}/checkout`, data, token)
+  return res
+}
+
+export const order = async (orderId: string, token: string): Promise<ApiResponse<App.Order>> => {
+  const res = await get(`${plus}/orders/${orderId}`, token)
+  return res
+}
+
+export const getMembership = async (token: string): Promise<ApiResponse<App.Membership>> => {
+  const res = await get(`${plus}/membership`, token)
   return res
 }
 

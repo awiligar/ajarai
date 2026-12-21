@@ -14,7 +14,7 @@
   <div class="join" role="radiogroup" id="group-language-switcher">
     {#each Object.keys(t9n) as locale}
       {const label = $derived(i18n(`languages.${locale.split('-')[0]}`))}
-      <input class="btn join-item btn-xs" type="radio" name="options" id={locale} value={locale} aria-label={`${label}`} bind:group={shared.locale} onchange={onChange} />
+      <input class="btn join-item font-mono btn-xs" type="radio" name="options" id={locale} value={locale} aria-label={`${label}`} bind:group={shared.locale} onchange={onChange} />
     {/each}
   </div>
 </div>

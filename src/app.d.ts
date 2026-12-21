@@ -22,6 +22,33 @@ declare global {
       session_token: string
       token_type: string
     }
+    interface Checkout {
+      order_id: string
+      status: string
+      amount_idr: number
+      expires_at: string
+      snap_token: string
+      redirect_url: string
+    }
+    interface Order {
+      order_id: string
+      status: string
+      amount_idr: number
+      plan: {
+        code: string
+        name: I18n
+      }
+      created_at: string
+      paid_at?: string
+      expires_at: string
+    }
+    interface Membership {
+      is_plus: boolean
+      id?: string
+      source?: string // 'purchase' | 'admin' | 'promo'
+      starts_at?: string
+      ends_at?: string | null
+    }
     interface Toast {
       id: string
       message: string

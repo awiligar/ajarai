@@ -1,5 +1,12 @@
 export default {
   'en-US': {
+    membershipSection: {
+      upgrade: 'Upgrade',
+      title: 'Membership',
+      resumeOrder: 'Resume order',
+      done: 'Complete order',
+      refreshStatus: 'Refresh status'
+    },
     aboutSection: {
       heading: 'Making AI training accessible to everyone',
       tagline: 'AjarAI is a learning and discovery platform that helps Indonesians explore careers in AI training. We introduce the skills, opportunities, and platforms behind the work of teaching AI to understand the world better.'
@@ -158,6 +165,13 @@ export default {
     you: 'You'
   },
   'id-ID': {
+    membershipSection: {
+      upgrade: 'Upgrade',
+      title: 'Membership',
+      resumeOrder: 'Lanjutkan pesanan',
+      done: 'selesaikan pesanan',
+      refreshStatus: 'Perbarui status'
+    },
     aboutSection: {
       heading: 'Membuka kesempatan belajar AI training untuk semua',
       tagline: 'AjarAI adalah platform pembelajaran dan eksplorasi karier yang membantu masyarakat Indonesia mengenal dunia AI training. Kami memperkenalkan keterampilan, peluang kerja, dan platform di balik proses mengajarkan AI untuk memahami dunia dengan lebih baik.'

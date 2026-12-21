@@ -1,24 +1,9 @@
 <script lang="ts">
-  import { addToast, shared } from '#lib/shared.svelte.ts'
-  import { fetchPlans } from '../fetchers'
-  import { setModal } from '../utils'
+  import { shared } from '#lib/shared.svelte.ts'
   import BrandLogo from './BrandLogo.svelte'
   import FormLogOut from './FormLogOut.svelte'
   import FormMagicLink from './FormMagicLink.svelte'
-
-  const onUpgrade = async () => {
-    if (shared.plans.length) {
-      setModal('plans_modal', 'open')
-    } else {
-      const res = await fetchPlans()
-      if (res.error) {
-        addToast({ message: res.error })
-        return
-      }
-      shared.plans = res.data!
-      setModal('plans_modal', 'open')
-    }
-  }
+  import MembershipStatus from './MembershipStatus.svelte'
 </script>
 
 <nav class="navbar sticky top-0 z-20 border-b-1 border-base-300 bg-base-200">
@@ -30,10 +15,8 @@
   </div>
   <div class="navbar-end">
     <div class="flex items-center gap-2">
-      <button class="btn btn-xs" onclick={onUpgrade}>
-        <span>Upgrade</span>
-      </button>
       {#if !!shared.user.email}
+        <MembershipStatus />
         <button class={['btn btn-circle', { 'opacity-0': shared.pendingAuth }]} popovertarget="popover-1" style="anchor-name:--anchor-1">
           <span>{shared.user.email[0]}</span>
         </button>

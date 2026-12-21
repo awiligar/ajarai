@@ -6,8 +6,12 @@ import { generateId } from './utils'
 type SharedState = {
   locale: 'id-ID' | 'en-US'
   user: App.User
+  membership: App.Membership
   pendingAuth: boolean
   jobs: App.Job[]
+  pendingOrderId: string | null,
+  pendingOrder: App.Order | null,
+  membershipModalMode: 'order' | 'membership' | 'plans'
   plans: App.Plan[]
   platforms: App.Platform[]
   articles: App.Article[]
@@ -18,6 +22,10 @@ export const shared = $state<SharedState>({
   locale: 'en-US',
   pendingAuth: true,
   user: { id: '', email: '', is_plus: false },
+  membership: { id: '', is_plus: false, source: '', starts_at: '', ends_at: '' },
+  pendingOrderId: null,
+  pendingOrder: null,
+  membershipModalMode: 'membership',
   plans: [],
   jobs: [],
   platforms: [],

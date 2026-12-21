@@ -1,6 +1,9 @@
 <script lang="ts">
   import BrandLogo from '#lib/components/BrandLogo.svelte'
   import { i18n } from '#lib/shared.svelte.ts'
+  import { BrandPageState } from './state.svelte'
+
+  const pageState = new BrandPageState()
 </script>
 
 <svelte:head>
@@ -16,18 +19,14 @@
         <h2 class="merriweather">Logo</h2>
         <BrandLogo class="mx-auto" />
         <h2 class="merriweather">{i18n('brandSection.colors')}</h2>
-        <div class="mx-auto grid grid-cols-4 gap-1">
-          <button type="button" class="not-prose btn bg-base-100">{'A'}</button>
-          <button type="button" class="not-prose btn bg-base-200">{'A'}</button>
-          <button type="button" class="not-prose btn bg-base-300">{'A'}</button>
-          <button type="button" class="not-prose btn btn-neutral">{'A'}</button>
-          <button type="button" class="not-prose btn btn-primary">{'A'}</button>
-          <button type="button" class="not-prose btn btn-secondary">{'A'}</button>
-          <button type="button" class="not-prose btn btn-accent">{'A'}</button>
-          <button type="button" class="not-prose btn btn-info">{'A'}</button>
-          <button type="button" class="not-prose btn btn-success">{'A'}</button>
-          <button type="button" class="not-prose btn btn-warning">{'A'}</button>
-          <button type="button" class="not-prose btn btn-error">{'A'}</button>
+        <div class="flex">
+          <div class="mx-auto grid grid-cols-4 gap-1">
+            {#each pageState.colors as color}
+              <button type="button" class={['not-prose btn btn-square font-mono', color]}>
+                <span>A</span>
+              </button>
+            {/each}
+          </div>
         </div>
         <h2 class="merriweather">{i18n('brandSection.font')}</h2>
         <ul class="text-left">

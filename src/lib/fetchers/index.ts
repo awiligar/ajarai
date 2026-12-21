@@ -32,6 +32,21 @@ export const fetchPlans = async (): Promise<ApiResponse<App.Plan[]>> => {
   return res as ApiResponse<App.Plan[]>
 }
 
+export const fetchCheckout = async (request: any): Promise<ApiResponse<App.Checkout>> => {
+  const res = await fetcher('checkout', request)
+  return res as ApiResponse<App.Checkout>
+}
+
+export const fetchOrder = async (request: any): Promise<ApiResponse<App.Order>> => {
+  const res = await fetcher('order', request)
+  return res as ApiResponse<App.Order>
+}
+
+export const fetchMembership = async (): Promise<ApiResponse<App.Membership>> => {
+  const res = await fetcher('membership', {}, 'GET')
+  return res as ApiResponse<App.Membership>
+}
+
 export const fetchResolveAiVibeCheck = async (request: any): Promise<ApiResponse<App.ResolvedAiVibeCheck>> => {
   const res = await fetcher('resolve-ai-vibe-check', request)
   return res as ApiResponse<App.ResolvedAiVibeCheck>
