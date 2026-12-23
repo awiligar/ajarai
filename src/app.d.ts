@@ -213,10 +213,18 @@ declare global {
       selection?: string
       check_id: ?string
     }
+    interface RangeBlock extends BaseBlock {
+      type: "range"
+      variant: string
+      correct_score?: number
+      prompt: I18n
+      response: I18n
+      explanation?: I18n
+    }
     interface UnknownBlock extends BaseBlock {
       type: string
     }
-    type KnownBlock = | ParagraphBlock | MarkdownBlock | HeadingBlock | CalloutBlock | QuizBlock | FlashcardsBlock | SelectionBlock | AiVibeCheckBlock
+    type KnownBlock = | ParagraphBlock | MarkdownBlock | HeadingBlock | CalloutBlock | QuizBlock | FlashcardsBlock | SelectionBlock | AiVibeCheckBlock | RangeBlock
     type Block = KnownBlock | UnknownBlock
     interface AcademyArticle {
       schema_version: string

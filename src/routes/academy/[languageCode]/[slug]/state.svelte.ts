@@ -5,6 +5,7 @@ export class AcademyArticlePageState {
   aiVibeChecksMap = $state<Record<string, App.ResolvedAiVibeCheck>>({})
   flashcardsMap = $state<Record<string, App.Flashcard[]>>({})
   answersMap = $state<Record<string, string>>({})
+  rangeMap = $state<Record<string, number>>({})
 
   buildSelectionMap = (academyArticle: App.AcademyArticle) => {
     for (const b of academyArticle.blocks) {
@@ -46,6 +47,15 @@ export class AcademyArticlePageState {
       if (b.type === 'quiz') {
         const answer = { [b.id]: '' }
         this.answersMap = { ...this.answersMap, ...answer }
+      }
+    }
+  }
+
+  buildRangeMap = (academyArticle: App.AcademyArticle) => {
+    for (const b of academyArticle.blocks) {
+      if (b.type === 'range') {
+        const range = { [b.id]: 0 }
+        this.rangeMap = { ...this.rangeMap, ...range }
       }
     }
   }

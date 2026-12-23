@@ -1,12 +1,5 @@
 export default {
   'en-US': {
-    membershipSection: {
-      upgrade: 'Upgrade',
-      title: 'Membership',
-      resumeOrder: 'Resume order',
-      done: 'Complete order',
-      refreshStatus: 'Refresh status'
-    },
     aboutSection: {
       heading: 'Making AI training accessible to everyone',
       tagline: 'AjarAI is a learning and discovery platform that helps Indonesians explore careers in AI training. We introduce the skills, opportunities, and platforms behind the work of teaching AI to understand the world better.'
@@ -117,6 +110,13 @@ export default {
     legal: 'Legal',
     logOut: 'Log out',
     logOutSuccess: 'Successfully logged out',
+    membershipSection: {
+      done: 'Complete order',
+      refreshStatus: 'Refresh status',
+      resumeOrder: 'Resume order',
+      title: 'Membership',
+      upgrade: 'Upgrade'
+    },
     modelLabel: '{pseudonym}\'s response',
     needMembershipAccess: 'Need membership access',
     optional: 'Optional',
@@ -142,6 +142,14 @@ export default {
       correct: 'Correct',
       incorrect: 'Incorrect. Correct answer is {answer}'
     },
+    rangeSection: {
+      accuracy: 'Slide to rate 1–5 for response accuracy',
+      adherence: 'Slide to rate 1–5 for instruction adherence:',
+      instruction: 'User instruction',
+      response: 'AI response',
+      scoreQuestion: 'What score do you give?',
+      seeExplanation: 'See explanation'
+    },
     requirements: 'Requirements',
     runPrompt: 'Run prompt',
     services: 'services',
@@ -165,13 +173,6 @@ export default {
     you: 'You'
   },
   'id-ID': {
-    membershipSection: {
-      upgrade: 'Upgrade',
-      title: 'Membership',
-      resumeOrder: 'Lanjutkan pesanan',
-      done: 'selesaikan pesanan',
-      refreshStatus: 'Perbarui status'
-    },
     aboutSection: {
       heading: 'Membuka kesempatan belajar AI training untuk semua',
       tagline: 'AjarAI adalah platform pembelajaran dan eksplorasi karier yang membantu masyarakat Indonesia mengenal dunia AI training. Kami memperkenalkan keterampilan, peluang kerja, dan platform di balik proses mengajarkan AI untuk memahami dunia dengan lebih baik.'
@@ -282,6 +283,13 @@ export default {
     legal: 'Informasi hukum',
     logOut: 'Keluar',
     logOutSuccess: 'Berhasil keluar',
+    membershipSection: {
+      done: 'selesaikan pesanan',
+      refreshStatus: 'Perbarui status',
+      resumeOrder: 'Lanjutkan pesanan',
+      title: 'Membership',
+      upgrade: 'Upgrade'
+    },
     modelLabel: 'Respon {pseudonym}',
     needMembershipAccess: 'Membutuhkan akses member',
     optional: 'Opsional',
@@ -306,6 +314,14 @@ export default {
     quizSection: {
       correct: 'Benar',
       incorrect: 'Salah. Jawaban yang benar adalah {answer}'
+    },
+    rangeSection: {
+      accuracy: 'Geser untuk menilai akurasi respons dari 1–5',
+      adherence: 'Geser untuk menilai kepatuhan terhadap instruksi dari 1–5:',
+      instruction: 'Instruksi user',
+      response: 'Respon AI',
+      scoreQuestion: 'Berapa nilai yang kamu berikan?',
+      seeExplanation: 'Lihat penjelasan'
     },
     requirements: 'Persyaratan',
     runPrompt: 'Jalankan prompt',

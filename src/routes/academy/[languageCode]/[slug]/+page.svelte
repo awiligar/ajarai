@@ -8,6 +8,7 @@
   import Heading from '#blocks/Heading.svelte'
   import NestedBlocks from '#blocks/NestedBlocks.svelte'
   import Quiz from '#blocks/Quiz.svelte'
+  import Range from '#blocks/Range.svelte'
   import Selection from '#blocks/Selection.svelte'
   import Sanitized from '#lib/components/Sanitized.svelte'
   import i18n from '#lib/i18n/i18n.ts'
@@ -32,6 +33,7 @@
     pageState.buildSelectionMap(article)
     pageState.buildAiVibeChecksMap(locale, article)
     pageState.buildFlashcardsMap(article)
+    pageState.buildRangeMap(article)
   })
 </script>
 
@@ -113,6 +115,8 @@
             <Flashcards {locale} bind:flashcards={pageState.flashcardsMap[block.id]} />
           {:else if block.type === 'quiz'}
             <Quiz block={block as App.QuizBlock} {locale} bind:answer={pageState.answersMap[block.id]} />
+          {:else if block.type === 'range'}
+            <Range {locale} block={block as App.RangeBlock} bind:value={pageState.rangeMap[block.id]} />
           {:else}
             <p><code class="jetbrains-mono">{block.type}</code></p>
           {/if}
