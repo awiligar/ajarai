@@ -41,6 +41,7 @@ export default {
       incorrect: 'Incorrect',
       waiting: 'Waiting for answer...'
     },
+    apply: 'Apply',
     blog: 'Blog',
     blogSection: {
       heading: 'Learn, explore, and grow with AI',
@@ -120,6 +121,7 @@ export default {
     modelLabel: '{pseudonym}\'s response',
     needMembershipAccess: 'Need membership access',
     optional: 'Optional',
+    overview: 'Overview',
     plansSection: {
       free: 'Free',
       freeDescription: 'Everything except the academy.',
@@ -214,6 +216,7 @@ export default {
       incorrect: 'Salah',
       waiting: 'Menunggu jawaban...'
     },
+    apply: 'Lamar',
     blog: 'Blog',
     blogSection: {
       heading: 'Belajar, mengenal, dan berkembang bersama AI',
@@ -293,6 +296,7 @@ export default {
     modelLabel: 'Respon {pseudonym}',
     needMembershipAccess: 'Membutuhkan akses member',
     optional: 'Opsional',
+    overview: 'Ringkasan',
     plansSection: {
       free: 'Gratis',
       freeDescription: 'Semuanya kecuali akademi.',
