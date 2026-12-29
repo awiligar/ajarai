@@ -30,7 +30,7 @@
     <div class="relative hero-content max-w-5xl pt-10 pb-20">
       <div class="lg:flex lg:flex-row-reverse lg:gap-6">
         <aside class="relative">
-          <div class="card border-1 border-base-300 bg-base-100 lg:sticky lg:top-[100px] lg:z-5">
+          <div class="card border-1 border-base-300 bg-base-100 lg:sticky lg:top-[100px] lg:z-5 lg:max-w-sm">
             <div class="p-6">
               <figure class="inline-block overflow-hidden rounded-box border-1 border-base-300">
                 <img src={platform.logo_url} alt={platform.name} width="60" height="60" />
